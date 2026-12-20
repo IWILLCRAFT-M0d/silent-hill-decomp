@@ -18,7 +18,7 @@ options:
   gp_value: 0x80022BB0
   global_vram_start: 0x80010000
   global_vram_end: 0x80200000
-
+  
   o_as_suffix: false
   use_legacy_include_asm: false
 
@@ -74,6 +74,7 @@ segments:
 
       # .bss section
       - [0x8A6C, .bss, map3_s02_2]
+      - [0x9BDD]
 
   # Garbage data left at the end of the file.
   - name: footer_data

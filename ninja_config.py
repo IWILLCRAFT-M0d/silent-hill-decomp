@@ -13,11 +13,6 @@ import splat.scripts.split as split
 import splat.util.conf as split_info
 from ninja import ninja_syntax
 
-if sys.platform in ["linux", 'linux2']:
-    GAMEFILE_EXTENSION = "."
-elif sys.platform == "win32":
-    GAMEFILE_EXTENSION = ""
-
 # For multi-version support
 RELEASES = {
     "USA"  : {
@@ -50,88 +45,6 @@ class YAML_INFO:
     SPLIT_LINKER: str
     SPLIT_UNDEF_FUN: str
     SPLIT_UNDEF_SYM: str
-
-YALM_PATHS = {
-    "EXE" : "main.yaml",
-    "BOD" : "bodyprog.yaml",
-    "SCR" : [
-        "screens/b_konami.yaml",
-        "screens/stream.yaml",
-        "screens/option.yaml",
-        "screens/stf_roll.yaml",
-        "screens/saveload.yaml"
-    ],
-    "MAP" : {
-        "MX0" : [
-            "maps/map0_s00.yaml",
-            "maps/map0_s01.yaml",
-            "maps/map0_s02.yaml"
-        ],
-        "MX1" : [
-            "maps/map1_s00.yaml",
-            "maps/map1_s01.yaml",
-            "maps/map1_s02.yaml",
-            "maps/map1_s03.yaml",
-            "maps/map1_s04.yaml",
-            "maps/map1_s05.yaml",
-            "maps/map1_s06.yaml"
-        ],
-        "MX2" : [
-            "maps/map2_s00.yaml",
-            "maps/map2_s01.yaml",
-            "maps/map2_s02.yaml",
-            "maps/map2_s03.yaml",
-            "maps/map2_s04.yaml"
-        ],
-        "MX3" : [
-            "maps/map3_s00.yaml",
-            "maps/map3_s01.yaml",
-            "maps/map3_s02.yaml",
-            "maps/map3_s03.yaml",
-            "maps/map3_s04.yaml",
-            "maps/map3_s05.yaml",
-            "maps/map3_s06.yaml"
-        ],
-        "MX4" : [
-            "maps/map4_s00.yaml",
-            "maps/map4_s01.yaml",
-            "maps/map4_s02.yaml",
-            "maps/map4_s03.yaml",
-            "maps/map4_s04.yaml",
-            "maps/map4_s05.yaml",
-            "maps/map4_s06.yaml"
-        ],
-        "MX5" : [
-            "maps/map5_s00.yaml",
-            "maps/map5_s01.yaml",
-            "maps/map5_s02.yaml",
-            "maps/map5_s03.yaml"
-        ],
-        "MX6" : [
-            "maps/map6_s00.yaml",
-            "maps/map6_s01.yaml",
-            "maps/map6_s02.yaml",
-            "maps/map6_s03.yaml",
-            "maps/map6_s04.yaml",
-            "maps/map6_s05.yaml"
-        ],
-        "MX7" : [
-            "maps/map7_s00.yaml",
-            "maps/map7_s01.yaml",
-            "maps/map7_s02.yaml",
-            "maps/map7_s03.yaml"
-        ]
-    },
-    "ITM" : [
-        "items/item_eng.yaml",
-        "items/item_ger.yaml",
-        "items/item_frn.yaml",
-        "items/item_itl.yaml",
-        "items/item_spn.yaml"
-    ]
-}
-
-
 
 YAML_EXECUTABLE = ["main.yaml"]
 YAML_ENGINE = ["bodyprog.yaml"]
@@ -210,64 +123,63 @@ YAML_MAPS_7 = [
     "maps/map7_s03.yaml"
 ]
 
+# OS specific
+if sys.platform in ["linux", 'linux2']:
+    GAMEFILE_EXTENSION = "."
+    EXE = ""
+elif sys.platform == "win32":
+    GAMEFILE_EXTENSION = ""
+    EXE = ".exe"
+
+# Directories
+ASSETS_DIR    = "assets"
+ASM_DIR       = "asm"
+LINKER_DIR    = "linkers"
+EXPECTED_DIR  = "expected"
+CONFIG_DIR    = "configs"
+TOOLS_DIR     = Path("tools")
+ROM_DIR       = Path("rom")
+BUILD_DIR     = "build"
+PERMUTER_DIR  = "permuter"
+WIN_TOOLS_DIR = TOOLS_DIR / "win-build"
+
+# Tools and sub-directories
+
+if sys.platform in ["linux", 'linux2']:
+    PYTHON = "python"
+    CROSS  = "mips-linux-gnu"
+    CPP    = f"{CROSS}-cpp"
+    CC     = str(TOOLS_DIR / "gcc-2.8.1-psx" / "cc1")
+    CC272  = str(TOOLS_DIR / "gcc-2.7.2-cdk" / "cc1")
+    ICONV  = f"{PYTHON} {str(TOOLS_DIR / "iconv_sjis_wrapper.py")}"
+elif sys.platform == "win32":
+    PYTHON = "python3"
+    CROSS  = str( WIN_TOOLS_DIR / "binutils" / "mips-linux-gnu")
+    CPP    = str( WIN_TOOLS_DIR / "gcc-win" / "bin" / "gcc.exe")
+    CC     = str(TOOLS_DIR / "gcc-psx" / "cc1psx.exe")
+    CC272  = str(TOOLS_DIR / "gcc-2.7.2-win" / "cc1psx.exe")
+    ICONV  = str(WIN_TOOLS_DIR / "iconv" / "iconv.bat")
+
+    
 GAMEFILE_SILENT = f"SILENT{GAMEFILE_EXTENSION}"
 GAMEFILE_HILL = f"HILL{GAMEFILE_EXTENSION}"
 
-# Directories
-ASSETS_DIR   = "assets"
-ASM_DIR      = "asm"
-LINKER_DIR   = "linkers"
-EXPECTED_DIR = "expected"
-CONFIG_DIR   = "configs"
-TOOLS_DIR    = "tools"
-ROM_DIR      = "rom"
-BUILD_DIR    = "build"
-PERMUTER_DIR = "permuter"
+IMAGE_DIR   = ROM_DIR   / "image"
+OBJDIFF_DIR = TOOLS_DIR / "objdiff"
+PSXISO_DIR  = TOOLS_DIR / "psxiso"
 
-# Sub-directories
-if sys.platform == "linux" or sys.platform == "linux2":
-    IMAGE_DIR   = f"{ROM_DIR}/image"
-    OBJDIFF_DIR = f"{TOOLS_DIR}/objdiff"
-    PSXISO_DIR  = f"{TOOLS_DIR}/psxiso"
-elif sys.platform == "win32":
-    IMAGE_DIR   = f"{ROM_DIR}\\image"
-    OBJDIFF_DIR = f"{TOOLS_DIR}\\objdiff"
-    PSXISO_DIR  = f"{TOOLS_DIR}\\psxiso"
 
-# Tooling Paths
-if sys.platform == "win32":
-    PYTHON = "python"
-else:
-    PYTHON = "python3"
-MASPSX = f"{PYTHON} tools/maspsx/maspsx.py"
-if sys.platform == "linux" or sys.platform == "linux2":
-    CROSS             = "mips-linux-gnu"
-    AS                = f"{CROSS}-as"
-    LD                = f"{CROSS}-ld"
-    OBJCOPY           = f"{CROSS}-objcopy"
-    OBJDUMP           = f"{CROSS}-objdump"
-    CPP               = f"{CROSS}-cpp"
-    CC                = f"{TOOLS_DIR}/gcc-2.8.1-psx/cc1"
-    CC272             = f"{TOOLS_DIR}/gcc-2.7.2-cdk/cc1"
-    OBJDIFF           = f"{OBJDIFF_DIR}/objdiff"
-    OBJDIFF_GENSCRIPT = f"{OBJDIFF_DIR}/objdiff_generate.py"
-    POSTBUILD         = f"{PYTHON} {TOOLS_DIR}/postbuild.py"
-    DUMPSXISO         = f"{PSXISO_DIR}/dumpsxiso"
-    ICONV             = f"{PYTHON} {TOOLS_DIR}/iconv_sjis_wrapper.py"
-elif sys.platform == "win32":
-    CROSS             = f"{TOOLS_DIR}/win-build/binutils/mips-linux-gnu"
-    AS                = f"{CROSS}-as.exe"
-    LD                = f"{CROSS}-ld.exe"
-    OBJCOPY           = f"{CROSS}-objcopy.exe"
-    OBJDUMP           = f"{CROSS}-objdump.exe"
-    CPP               = f"{TOOLS_DIR}/win-build/gcc-win/bin/gcc.exe"
-    CC                = f"{TOOLS_DIR}/win-build/gcc-psx/cc1psx.exe"
-    CC272             = f"{TOOLS_DIR}/win-build/gcc-2.7.2-win/cc1psx.exe"
-    OBJDIFF           = f"{OBJDIFF_DIR}\\objdiff.exe"
-    OBJDIFF_GENSCRIPT = f"{OBJDIFF_DIR}\\objdiff_generate.py"
-    POSTBUILD         = f"{PYTHON} {TOOLS_DIR}\\postbuild.py"
-    DUMPSXISO         = f"{PSXISO_DIR}\\dumpsxiso.exe"
-    ICONV             = f"{TOOLS_DIR}\\win-build\\iconv\\iconv.bat"
+MASPSX            = f"{PYTHON} { str( TOOLS_DIR / "maspsx" / "maspsx.py" ) }"
+AS                = f"{CROSS}-as{EXE}"
+LD                = f"{CROSS}-ld{EXE}"
+OBJCOPY           = f"{CROSS}-objcopy{EXE}"
+OBJDUMP           = f"{CROSS}-objdump{EXE}"
+OBJDIFF           = str(OBJDIFF_DIR / f"objdiff{EXE}")
+OBJDIFF_GENSCRIPT = str(OBJDIFF_DIR / "objdiff_generate.py")
+PSYLINK_COMMONS   = str(TOOLS_DIR / "psylink_commons.py")
+POSTBUILD         = f"{PYTHON} { str( TOOLS_DIR / "postbuild.py" ) }"
+DUMPSXISO         = str(PSXISO_DIR / f"dumpsxiso{EXE}")
+
 
 # Compilation flags (General)
 INCLUDE_FLAGS   = f"-Iinclude -I {BUILD_DIR} -Iinclude/psyq -Iinclude/decomp"
@@ -290,9 +202,9 @@ CC_FLAGS      = f"{OPT_FLAGS} -mips1 -mcpu=3000 -w -funsigned-char -fpeephole -f
 AS_FLAGS      = f"{ENDIAN} {INCLUDE_FLAGS} {OPT_FLAGS} -march=r3000 -mtune=r3000 -no-pad-sections"
 OBJDUMP_FLAGS = f"--disassemble-all --reloc --disassemble-zeroes -Mreg-names=32"
 
-TARGETS_POSTBUILD = ["main", "bodyprog", "screens/b_konami", "screens/stf_roll", "screens/stream", "screens/option", "maps/map3_s06", "maps/map4_s05", "maps/map5_s01", "maps/map6_s01", "maps/map1_s04", "maps/map4_s00", "maps/map4_s06", "maps/map6_s05", "maps/map2_s03"]
+TARGETS_POSTBUILD = ["main", "bodyprog", "screens/b_konami", "screens/stf_roll", "screens/stream", "screens/option", "maps/map3_s02", "maps/map3_s06", "maps/map4_s05", "maps/map5_s01", "maps/map6_s01", "maps/map1_s04", "maps/map4_s00", "maps/map4_s06", "maps/map6_s05", "maps/map2_s03"]
 
-ICONV_REQUIRED = []
+TARGETS_COMMON = ["bodyprog", "screens/stf_roll"]
 
 def ninja_setup_list_add_source(target_path: str, source_path: str, ninjaFile, objdiff_file, non_matching_enabled: bool, game_version: str, is_main: bool):
     
@@ -315,7 +227,7 @@ def ninja_setup_list_add_source(target_path: str, source_path: str, ninjaFile, o
         
         if os.path.exists(source_target_path):
             if is_main:
-                objdiff_file.build(outputs=f"{expected_path}.o", rule="as", inputs=source_target_path,
+                objdiff_file.build(outputs=f"{expected_path}.s.o", rule="as", inputs=source_target_path,
                     variables={
                         "DLFLAG": DL_EXE_FLAGS
                     }
@@ -462,6 +374,11 @@ def ninja_write_rules(rulesNinjaName: str, gameVer: str):
     
     ninjaRulesFile.rule(
         "postbuild", description="postbuild script $in",
+        command=f"{POSTBUILD} $TARGET",
+    )
+    
+    ninjaRulesFile.rule(
+        "psylink_commons", description="psylink_commons $in",
         command=f"{POSTBUILD} $TARGET",
     )
     
@@ -640,7 +557,7 @@ def extract_files(version: str):
     dumpsxisoFlags = f"-x {ROM_DIR}/{version} -s {ROM_DIR}/{version}/layout.xml {IMAGE_DIR}/{RELEASES[version]["SER"]}.bin"
 
     os.system(f"{DUMPSXISO} {dumpsxisoFlags}")
-    subprocess.call([PYTHON, f"{TOOLS_DIR}/silentassets/extract.py",
+    subprocess.call([PYTHON, str(TOOLS_DIR / "silentassets" / "extract.py"),
     "-exe", f"{targetRom}/{RELEASES[version]["EXE"]}",
     "-fs", f"{targetRom}/{GAMEFILE_SILENT}",
     "-fh", f"{targetRom}/{GAMEFILE_HILL}",
@@ -660,7 +577,7 @@ def main():
         action="store_true"
     )
     parser.add_argument(
-        "-obj", "--objdiff_config",
+        "-diff", "--objdiff_config",
         help="Builds setup for Objdiff",
         action="store_true"
     )
@@ -724,7 +641,7 @@ def main():
         extract_files(gameVersionSel)
         return
     
-    if args.setup == None or shiftableEnabled == True:
+    if args.setup == None: #or shiftableEnabled == True:
         yamlsPaths.extend(YAML_EXECUTABLE)
         yamlsPaths.extend(YAML_ENGINE)
         yamlsPaths.extend(YAML_SCREENS)
