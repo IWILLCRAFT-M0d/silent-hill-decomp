@@ -7,6 +7,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import List
+import threading
 
 import splat.scripts.split as split
 import splat.util.conf as split_info
@@ -18,47 +19,119 @@ elif sys.platform == "win32":
     GAMEFILE_EXTENSION = ""
 
 # For multi-version support
-@dataclass
-class GAMEVERSIONSETUPINFO:
-    GAME_NAME: str
-    GAME_VERSION_DIR: str
-    GAME_FILE_EXE: str
-    GAME_FILE_SILENT: str
-    GAME_FILE_HILL: str
-
-@dataclass
-class GAMEVERSIONINFO:
-    GAME_IDX: int
-    GAME_NAME_VERSION: str
-    GAME_SETUP_INFO: GAMEVERSIONSETUPINFO
-
-
-GAMEVERSIONS = (
-    # Retail
-    GAMEVERSIONINFO(0, "USA",
-        GAMEVERSIONSETUPINFO("SLUS-00707", "USA", "SLUS_007.07", f"SILENT{GAMEFILE_EXTENSION}", f"HILL{GAMEFILE_EXTENSION}")
-    ),
-    GAMEVERSIONINFO(1, "EUR",
-        GAMEVERSIONSETUPINFO("SLES-01514", "EUR", "SLES_015.14", f"SILENT{GAMEFILE_EXTENSION}", f"HILL{GAMEFILE_EXTENSION}")
-    ),
-    GAMEVERSIONINFO(2, "JAP0",
-        GAMEVERSIONSETUPINFO("SLPM-86192", "JAP0", "SLPM_861.92", f"SILENT{GAMEFILE_EXTENSION}", f"HILL{GAMEFILE_EXTENSION}")
-    ),
-    GAMEVERSIONINFO(3, "JAP1",
-        GAMEVERSIONSETUPINFO("SLPM-86498", "JAP1", "SLPM_861.92", f"SILENT{GAMEFILE_EXTENSION}", f"HILL{GAMEFILE_EXTENSION}")
-    ),
-    GAMEVERSIONINFO(4, "JAP2",
-        GAMEVERSIONSETUPINFO("SLPM-87029", "JAP2", "SLPM_861.92", f"SILENT{GAMEFILE_EXTENSION}", f"HILL{GAMEFILE_EXTENSION}")
-    )
-)
+RELEASES = {
+    "USA"  : {
+        "SER" : "SLUS-00707", # Serial
+        "EXE" : "SLUS_007.07" # Executable
+    },
+    "EUR"  : {
+        "SER" : "SLES-01514", # Serial
+        "EXE" : "SLES_015.14" # Executable
+    },
+    "JAP0" : {
+        "SER" : "SLPM-86192", # Serial
+        "EXE" : "SLPM_861.92" # Executable
+    },
+    "JAP1" : {
+        "SER" : "SLPM-86498", # Serial
+        "EXE" : "SLPM_861.92" # Executable
+    },
+    "JAP2" : {
+        "SER" : "SLPM-87029", # Serial
+        "EXE" : "SLPM_861.92" # Executable
+    }
+}
 
 @dataclass
 class YAML_INFO:
     SPLIT_ENTRIES: List[str]
     SPLIT_BASENAME: str
+    SPLIT_SRC: str
     SPLIT_LINKER: str
     SPLIT_UNDEF_FUN: str
     SPLIT_UNDEF_SYM: str
+
+YALM_PATHS = {
+    "EXE" : "main.yaml",
+    "BOD" : "bodyprog.yaml",
+    "SCR" : [
+        "screens/b_konami.yaml",
+        "screens/stream.yaml",
+        "screens/option.yaml",
+        "screens/stf_roll.yaml",
+        "screens/saveload.yaml"
+    ],
+    "MAP" : {
+        "MX0" : [
+            "maps/map0_s00.yaml",
+            "maps/map0_s01.yaml",
+            "maps/map0_s02.yaml"
+        ],
+        "MX1" : [
+            "maps/map1_s00.yaml",
+            "maps/map1_s01.yaml",
+            "maps/map1_s02.yaml",
+            "maps/map1_s03.yaml",
+            "maps/map1_s04.yaml",
+            "maps/map1_s05.yaml",
+            "maps/map1_s06.yaml"
+        ],
+        "MX2" : [
+            "maps/map2_s00.yaml",
+            "maps/map2_s01.yaml",
+            "maps/map2_s02.yaml",
+            "maps/map2_s03.yaml",
+            "maps/map2_s04.yaml"
+        ],
+        "MX3" : [
+            "maps/map3_s00.yaml",
+            "maps/map3_s01.yaml",
+            "maps/map3_s02.yaml",
+            "maps/map3_s03.yaml",
+            "maps/map3_s04.yaml",
+            "maps/map3_s05.yaml",
+            "maps/map3_s06.yaml"
+        ],
+        "MX4" : [
+            "maps/map4_s00.yaml",
+            "maps/map4_s01.yaml",
+            "maps/map4_s02.yaml",
+            "maps/map4_s03.yaml",
+            "maps/map4_s04.yaml",
+            "maps/map4_s05.yaml",
+            "maps/map4_s06.yaml"
+        ],
+        "MX5" : [
+            "maps/map5_s00.yaml",
+            "maps/map5_s01.yaml",
+            "maps/map5_s02.yaml",
+            "maps/map5_s03.yaml"
+        ],
+        "MX6" : [
+            "maps/map6_s00.yaml",
+            "maps/map6_s01.yaml",
+            "maps/map6_s02.yaml",
+            "maps/map6_s03.yaml",
+            "maps/map6_s04.yaml",
+            "maps/map6_s05.yaml"
+        ],
+        "MX7" : [
+            "maps/map7_s00.yaml",
+            "maps/map7_s01.yaml",
+            "maps/map7_s02.yaml",
+            "maps/map7_s03.yaml"
+        ]
+    },
+    "ITM" : [
+        "items/item_eng.yaml",
+        "items/item_ger.yaml",
+        "items/item_frn.yaml",
+        "items/item_itl.yaml",
+        "items/item_spn.yaml"
+    ]
+}
+
+
 
 YAML_EXECUTABLE = ["main.yaml"]
 YAML_ENGINE = ["bodyprog.yaml"]
@@ -137,6 +210,8 @@ YAML_MAPS_7 = [
     "maps/map7_s03.yaml"
 ]
 
+GAMEFILE_SILENT = f"SILENT{GAMEFILE_EXTENSION}"
+GAMEFILE_HILL = f"HILL{GAMEFILE_EXTENSION}"
 
 # Directories
 ASSETS_DIR   = "assets"
@@ -205,37 +280,41 @@ DL_OVL_FLAGS    = "-G0"
 # Note - MASPSX: Some of the files from SD library modifies the parameters, see `ninja_setup_list_add_source`
 CPP_FLAGS = f"{INCLUDE_FLAGS} -D_LANGUAGE_C -DUSE_INCLUDE_ASM -P -MMD -MP -undef -Wall -lang-c -nostdinc"
 if sys.platform == "linux" or sys.platform == "linux2":
-    ICONV_FLAGS = f"-f UTF-8 -t SHIFT-JIS $in -o $out"
+    ICONV_FLAGS = f"-f UTF-8 -t $FORMAT $in -o $out"
 elif sys.platform == "win32":
     CPP_FLAGS = f"{CPP_FLAGS} -E"
     ICONV_FLAGS = f"$in $out"
+MASPSX_VER    = "2.77"
 MASPSX_FLAGS  = f"--gnu-as-path {AS} --run-assembler"
 CC_FLAGS      = f"{OPT_FLAGS} -mips1 -mcpu=3000 -w -funsigned-char -fpeephole -ffunction-cse -fpcc-struct-return -fcommon -fverbose-asm -msoft-float -mgas -fgnu-linker -quiet"
 AS_FLAGS      = f"{ENDIAN} {INCLUDE_FLAGS} {OPT_FLAGS} -march=r3000 -mtune=r3000 -no-pad-sections"
 OBJDUMP_FLAGS = f"--disassemble-all --reloc --disassemble-zeroes -Mreg-names=32"
 
-TARGETS_POSTBUILD = ["1ST/BODYPROG.BIN", "1ST/B_KONAMI.BIN", "VIN/STREAM.BIN", "VIN/MAP3_S06.BIN", "VIN/MAP4_S05.BIN", "VIN/MAP5_S01.BIN"]
+TARGETS_POSTBUILD = ["main", "bodyprog", "screens/b_konami", "screens/stf_roll", "screens/stream", "screens/option", "maps/map3_s06", "maps/map4_s05", "maps/map5_s01", "maps/map6_s01", "maps/map1_s04", "maps/map4_s00", "maps/map4_s06", "maps/map6_s05", "maps/map2_s03"]
 
-def ninja_setup_list_add_source(target_path: str, source_path: str, ninjaFile, objdiff_file, non_matching_enabled, game_version_idx: int):
+ICONV_REQUIRED = []
+
+def ninja_setup_list_add_source(target_path: str, source_path: str, ninjaFile, objdiff_file, non_matching_enabled: bool, game_version: str, is_main: bool):
     
-    skipAsm = ""
-    nonMatching = ""
+    skipAsm       = False
+    src_path      = Path(source_path)
+    src_path_name = src_path.name
     
     if objdiff_file != None:
-        skipAsm = "-DSKIP_ASM"
-        nonMatching = "-DNON_MATCHING"
+        skipAsm = True
+        non_matching_enabled = True
         if sys.platform == "linux" or sys.platform == "linux2":
-            source_target_path = re.sub(r"^src", fr"asm/{GAMEVERSIONS[game_version_idx].GAME_NAME_VERSION}", source_path)
+            source_target_path = re.sub(r"^src", fr"asm/{game_version}", source_path)
         elif sys.platform == "win32":
-            source_target_path = re.sub(r"^src", fr"asm\\{GAMEVERSIONS[game_version_idx].GAME_NAME_VERSION}", source_path)
+            source_target_path = re.sub(r"^src", fr"asm\\{game_version}", source_path)
         source_target_path = re.sub(r".c$", r".s", source_target_path)
         if sys.platform == "linux" or sys.platform == "linux2":
-            expected_path = re.sub(fr"^build/{GAMEVERSIONS[game_version_idx].GAME_NAME_VERSION}/src", fr"expected/{GAMEVERSIONS[game_version_idx].GAME_NAME_VERSION}", target_path)
+            expected_path = re.sub(fr"^build/{game_version}/src", fr"expected/{game_version}", target_path)
         elif sys.platform == "win32":
-            expected_path = re.sub(fr"^build\\{GAMEVERSIONS[game_version_idx].GAME_NAME_VERSION}\\src", fr"expected\\{GAMEVERSIONS[game_version_idx].GAME_NAME_VERSION}", target_path)
+            expected_path = re.sub(fr"^build\\{game_version}\\src", fr"expected\\{game_version}", target_path)
         
         if os.path.exists(source_target_path):
-            if re.search("^asm.(USA|EUR|JAP\d).main.*", source_path):
+            if is_main:
                 objdiff_file.build(outputs=f"{expected_path}.o", rule="as", inputs=source_target_path,
                     variables={
                         "DLFLAG": DL_EXE_FLAGS
@@ -250,123 +329,72 @@ def ninja_setup_list_add_source(target_path: str, source_path: str, ninjaFile, o
         else:
             return
     
-    if non_matching_enabled:
-        nonMatching = "-DNON_MATCHING"
+    islibkPad = True if src_path.is_relative_to(Path("./src/bodyprog/libkpad")) else False    
+    isMap     = True if src_path.is_relative_to(Path("./src/maps")) else False
+    isScreen  = True if src_path.is_relative_to(Path("./src/screens")) else False
+        
     
-    
-    if sys.platform == "win32":
-        source_path = re.sub(r"\\", r"/", source_path)
-        target_path = re.sub(r"\\", r"/", target_path)
+    # ////////////////////////////////
+    # PRE-PROCESSOR RULES
+    # ////////////////////////////////
     
     # Checks if the path indicates that the source file comes from a map file
     # in order to asign map flag
-    if re.search("^src.maps.*", source_path):
-        mapId = (re.search("map\d_s\d\d", source_path)[0]).upper()
-        ninjaFile.build(
-            outputs=f"{target_path}.i", rule="cpp", inputs=source_path,
-            variables={
-                "VERSION": f"-DVER_{GAMEVERSIONS[game_version_idx].GAME_NAME_VERSION}",
-                "MAPIDFLAG": f"-D{mapId}",
-                "SKIPASMFLAG": skipAsm,
-                "NONMATCHINGFLAG": nonMatching
-            }
-        )
-    else:
-        mapId = ""
-        ninjaFile.build(
-            outputs=f"{target_path}.i", rule="cpp", inputs=source_path,
-            variables={
-                "VERSION": f"-DVER_{GAMEVERSIONS[game_version_idx].GAME_NAME_VERSION}",
-                "MAPIDFLAG": "",
-                "SKIPASMFLAG": skipAsm,
-                "NONMATCHINGFLAG": nonMatching
-            }
-        )
+    ninjaFile.build(
+        outputs=f"{target_path}.i", rule="cpp", inputs=source_path,
+        variables={
+            "VERSION":         f"-DVER_{game_version}",
+            "MAPIDFLAG":       f"-D{(re.search(r"map\d_s\d\d", source_path)[0]).upper()}" if isMap else None,
+            "SKIPASMFLAG":     "-DSKIP_ASM" if skipAsm else None,
+            "NONMATCHINGFLAG": "-DNON_MATCHING" if non_matching_enabled else None
+        }
+    )    
+    
+    # ////////////////////////////////
+    # COMPILER RULES
+    # ////////////////////////////////
     
     # Checks:
-    # Enables SHIFT-JIS conversion if the file is part from a memcard file (bodyprog)
+    # Enables `SHIFT-JIS` or `ISO-8859-1` (for PAL release) conversion if any of these files is detected:
     # Assign proper DL flag for the executable or the overlays
     # Assign proper compiler version for the `libkpad` compilation
-    if re.search("^src.bodyprog.memcard*", source_path):
-        ninjaFile.build(
-            outputs=f"{target_path}.sjis.i", rule="iconv", inputs=f"{target_path}.i", implicit=f"{target_path}.i"
-        )
-        ninjaFile.build(
-            outputs=f"{target_path}.c.s", rule="cc", inputs=f"{target_path}.sjis.i", implicit=f"{target_path}.sjis.i",
-            variables={
-                "DLFLAG": DL_OVL_FLAGS
-            }
-        )
-    elif re.search("^src.main.*", source_path):
-        ninjaFile.build(
-            outputs=f"{target_path}.c.s", rule="cc", inputs=f"{target_path}.i",
-            variables={
-                "DLFLAG": DL_EXE_FLAGS
-            }
-        )
-    elif re.search("^src.bodyprog.libkpad.*", source_path):
-        ninjaFile.build(
-            outputs=f"{target_path}.c.s", rule="cc272", inputs=f"{target_path}.i",
-            variables={
-                "DLFLAG": DL_EXE_FLAGS
-            }
-        )
-    else:
-        ninjaFile.build(
-            outputs=f"{target_path}.c.s", rule="cc", inputs=f"{target_path}.i",
-            variables={
-                "DLFLAG": DL_OVL_FLAGS
-            }
-        )
+    ninjaFile.build(
+        outputs=f"{target_path}.sjis.i", rule="iconv", inputs=f"{target_path}.i", implicit=f"{target_path}.i",
+        variables={
+            "FORMAT": "ISO-8859-1" if game_version == "EUR" else "SHIFT-JIS"
+        }
+    )
+    ninjaFile.build(
+        outputs=f"{target_path}.c.s", rule="cc" if islibkPad == False else "cc272", inputs=f"{target_path}.sjis.i", implicit=f"{target_path}.sjis.i",
+        variables={
+            "DLFLAG": DL_OVL_FLAGS if is_main == False and islibkPad == False else DL_EXE_FLAGS
+        }
+    )
+    
+    
+    
+    # ////////////////////////////////
+    # ASSEMBLER RULES
+    # ////////////////////////////////
     
     # Checks:
     # Enables `--expand-div` for `smf_io` or `smf_mid`
     # Assign proper DL flag for the executable or the overlays
     # Assign proper assembler version for the `libkpad` compilation
-    maspxVersion = "2.77"
-    if re.search("(smf_io|smf_mid)", source_path):
-        ninjaFile.build(
-            outputs=f"{target_path}.c.o", rule="maspsx", inputs=f"{target_path}.c.s",
-            variables={
-                "EXPANDIVFLAG": "--expand-div",
-                "DLFLAG": DL_OVL_FLAGS,
-                "MASPSXVER": maspxVersion
-            }
-        )
-    elif re.search("^src.main.*", source_path):
-        ninjaFile.build(
-            outputs=f"{target_path}.c.o", rule="maspsx", inputs=f"{target_path}.c.s",
-            variables={
-                "EXPANDIVFLAG": "",
-                "DLFLAG": DL_EXE_FLAGS,
-                "MASPSXVER": maspxVersion
-            }
-        )
-    elif re.search("^src.bodyprog.libkpad.*", source_path):
-        maspxVersion = "2.67"
-        ninjaFile.build(
-            outputs=f"{target_path}.c.o", rule="maspsx", inputs=f"{target_path}.c.s",
-            variables={
-                "EXPANDIVFLAG": "",
-                "DLFLAG": DL_OVL_FLAGS,
-                "MASPSXVER": maspxVersion
-            }
-        )
-    else:
-        ninjaFile.build(
-            outputs=f"{target_path}.c.o", rule="maspsx", inputs=f"{target_path}.c.s",
-            variables={
-                "EXPANDIVFLAG": "",
-                "DLFLAG": DL_OVL_FLAGS,
-                "MASPSXVER": maspxVersion
-            }
-        )
+    ninjaFile.build(
+        outputs=f"{target_path}.c.o", rule="maspsx", inputs=f"{target_path}.c.s", implicit=f"{target_path}.c.s",
+        variables={
+            "EXPANDIVFLAG": "--expand-div" if src_path_name == "smf_mid.c" or src_path_name == "smf_io.c" else None,
+            "DLFLAG":       DL_OVL_FLAGS   if is_main == False and islibkPad == False                      else DL_EXE_FLAGS,
+            "MASPSXVER":    MASPSX_VER     if islibkPad == False                                          else "2.67"
+        }
+    )
     
     
     if objdiff_file != None:
         return f"{expected_path}.s.o"
 
-def ninja_write_rules(rulesNinjaName: str, game_version_idx: int):    
+def ninja_write_rules(rulesNinjaName: str, gameVer: str):    
     
     ninjaRulesFile = ninja_syntax.Writer(open(rulesNinjaName, "w", encoding="utf-8"), width=9999)
     
@@ -413,7 +441,7 @@ def ninja_write_rules(rulesNinjaName: str, game_version_idx: int):
     
     ninjaRulesFile.rule(
         "elf", description="elf $out",
-        command=f"{LD} {ENDIAN} {OPT_FLAGS} -nostdlib --no-check-sections -Map $out.map -T $in -T $undef_sym_path -T $undef_fun_path -T {CONFIG_DIR}/{GAMEVERSIONS[game_version_idx].GAME_SETUP_INFO.GAME_VERSION_DIR}/lib_externs.ld -o $out",
+        command=f"{LD} {ENDIAN} {OPT_FLAGS} -nostdlib --no-check-sections -Map $out.map -T $in -T $undef_sym_path -T $undef_fun_path -T {CONFIG_DIR}/{gameVer}/lib_externs.ld -o $out",
     )
     
     ninjaRulesFile.rule(
@@ -434,7 +462,7 @@ def ninja_write_rules(rulesNinjaName: str, game_version_idx: int):
     
     ninjaRulesFile.rule(
         "postbuild", description="postbuild script $in",
-        command=f"{POSTBUILD} $in",
+        command=f"{POSTBUILD} $TARGET",
     )
     
     ninjaRulesFile.rule(
@@ -442,7 +470,7 @@ def ninja_write_rules(rulesNinjaName: str, game_version_idx: int):
         command=f"{PYTHON} {OBJDIFF_GENSCRIPT} --ninja $in $version",
     )
 
-def ninja_build(split_entries, game_version_idx: int, objdiff_mode: bool, skip_checksum: bool, non_matching: bool):
+def ninja_build(split_entries, game_version: str, objdiff_mode: bool, skip_checksum: bool, non_matching: bool):
     
     elfBuildRequirements      = []
     entriesPaths              = []
@@ -452,7 +480,7 @@ def ninja_build(split_entries, game_version_idx: int, objdiff_mode: bool, skip_c
     
     rulesNinja = "rules.ninja"
     
-    ninja_write_rules(rulesNinja, game_version_idx)
+    ninja_write_rules(rulesNinja, game_version)
     
     if objdiff_mode:
         ninjaFile            = ninja_syntax.Writer(open("matching.ninja", "w", encoding="utf-8"), width=9999)
@@ -469,6 +497,9 @@ def ninja_build(split_entries, game_version_idx: int, objdiff_mode: bool, skip_c
     
     for split_config in split_entries:        
         for split_entry in split_config.SPLIT_ENTRIES:
+            
+            isMain = True if split_config.SPLIT_BASENAME == "main" else False
+            
             for entry in split_entry:
                 seg = entry.segment
                 
@@ -483,25 +514,22 @@ def ninja_build(split_entries, game_version_idx: int, objdiff_mode: bool, skip_c
                 
                 match seg.type:
                     case "asm" | "data" | "sdata" | "bss" | "sbss" | "rodata" | "header" | "hasm":
-                        if re.search("^asm.(USA|EUR|JAP\d).main.*", source_path):
-                            ninjaFile.build(outputs=target_path, rule="as", inputs=source_path, variables={ "DLFLAG": DL_EXE_FLAGS } )
-                        else:
-                            ninjaFile.build(outputs=target_path, rule="as", inputs=source_path, variables={ "DLFLAG": DL_OVL_FLAGS } )
+                        ninjaFile.build(outputs=target_path, rule="as", inputs=source_path, variables={ "DLFLAG": DL_OVL_FLAGS if isMain == False else DL_EXE_FLAGS } )
                         
                     case "c":
                         target_path_no_ext = target_path.removesuffix(".c.o")
-                        ninja_setup_list_add_source(target_path_no_ext, source_path, ninjaFile, None, non_matching, game_version_idx)
+                        ninja_setup_list_add_source(target_path_no_ext, source_path, ninjaFile, None, non_matching, game_version, isMain)
                         
                         if objdiff_mode:
-                            temp = ninja_setup_list_add_source(target_path_no_ext, source_path, ninjaNonmatchingFile, ninjaDiffFile, True, game_version_idx)
+                            temp = ninja_setup_list_add_source(target_path_no_ext, source_path, ninjaNonmatchingFile, ninjaDiffFile, True, game_version, isMain)
                             if temp != None: objdiffConfigRequirements.append(temp)
                     case "bin":
                         ninjaFile.build(outputs=target_path, rule="ld", inputs=source_path)
                     case "lib" | "o":
                         """Did you know that Silent Hill: Homecoming was meant to
-                        have a seccion where Alex would have to go through a forest
-                        and there he would have founded a hunter that would have
-                        tried to kill him, but due lack of direction the whole
+                        have a section where Alex would have to go through a forest
+                        and there he would have crossed a hunter that would be
+                        trying to kill him, but due lack of direction the whole
                         section was scrapped and the hunter model was repurpose for
                         Travis Grady"""
                         continue
@@ -512,13 +540,13 @@ def ninja_build(split_entries, game_version_idx: int, objdiff_mode: bool, skip_c
                 
                 elfBuildRequirements.append(target_path)
         
-        output = f"{BUILD_DIR}/{GAMEVERSIONS[game_version_idx].GAME_SETUP_INFO.GAME_VERSION_DIR}/out"
+        output = f"{BUILD_DIR}/{game_version}/out"
         match split_config.SPLIT_BASENAME:
             case "BODYPROG.BIN" | "B_KONAMI.BIN":
                 split_config.SPLIT_BASENAME = f"1ST/{split_config.SPLIT_BASENAME}"
                 output = f"{output}/{split_config.SPLIT_BASENAME}"
             case "main":
-                output = f"{output}/SLUS_007.07"
+                output = f"{output}/{RELEASES[game_version]["EXE"]}"
             case _:
                 split_config.SPLIT_BASENAME = f"VIN/{split_config.SPLIT_BASENAME}"
                 output = f"{output}/{split_config.SPLIT_BASENAME}"
@@ -529,7 +557,7 @@ def ninja_build(split_entries, game_version_idx: int, objdiff_mode: bool, skip_c
             inputs=split_config.SPLIT_LINKER,
             variables={
                 "undef_sym_path": split_config.SPLIT_UNDEF_SYM,
-                "undef_fun_path": split_config.SPLIT_UNDEF_FUN,
+                "undef_fun_path": split_config.SPLIT_UNDEF_FUN
             },
             implicit=elfBuildRequirements
         )
@@ -540,41 +568,50 @@ def ninja_build(split_entries, game_version_idx: int, objdiff_mode: bool, skip_c
             implicit=f"{output}.elf"
         )
         
-        if split_config.SPLIT_BASENAME in TARGETS_POSTBUILD:
-            ninjaFile.build(
-                outputs=f"{output}.fix",
-                rule="postbuild",
-                inputs=output,
-                implicit=output
-            )
-            checksumBuildRequirements.append(f"{output}.fix")
-        else:
+        var = False
+        for target in TARGETS_POSTBUILD:
+            
+            if target in split_config.SPLIT_SRC:
+                ninjaFile.build(
+                    outputs=f"{output}.fix",
+                    rule="postbuild",
+                    inputs=output,
+                    implicit=output,
+                    variables={
+                        "TARGET": target
+                    }
+                )
+                checksumBuildRequirements.append(f"{output}.fix")
+                var=True
+                break
+        
+        if var == False:
             checksumBuildRequirements.append(output)
     
     if objdiff_mode:
-        ninjaDiffFile.build(outputs=f"{EXPECTED_DIR}/{GAMEVERSIONS[game_version_idx].GAME_NAME_VERSION}/objdiff.ok", rule="objdiff-config", inputs=f"{OBJDIFF_DIR}/config-retail.yaml",
-        variables={ "version": GAMEVERSIONS[game_version_idx].GAME_SETUP_INFO.GAME_VERSION_DIR }, implicit=objdiffConfigRequirements)
+        ninjaDiffFile.build(outputs=f"{EXPECTED_DIR}/{game_version}/objdiff.ok", rule="objdiff-config", inputs=f"{OBJDIFF_DIR}/config-retail.yaml",
+        variables={ "version": game_version }, implicit=objdiffConfigRequirements)
     
     if skip_checksum != True:
         if sys.platform == "linux" or sys.platform == "linux2":
-            checksumTarget = f"{CONFIG_DIR}/{GAMEVERSIONS[game_version_idx].GAME_SETUP_INFO.GAME_VERSION_DIR}/checksum.sha"
+            checksumTarget = f"{CONFIG_DIR}/{game_version}/checksum.sha"
         elif sys.platform == "win32":
-            checksumTarget = f"{CONFIG_DIR}/{GAMEVERSIONS[game_version_idx].GAME_SETUP_INFO.GAME_VERSION_DIR}"
+            checksumTarget = f"{CONFIG_DIR}/{game_version}"
         
         ninjaFile.build(
-            outputs=f"{BUILD_DIR}/{GAMEVERSIONS[game_version_idx].GAME_SETUP_INFO.GAME_VERSION_DIR}/out/checksum.ok",
+            outputs=f"{BUILD_DIR}/{game_version}/out/checksum.ok",
             rule="sha256sum",
             inputs=checksumTarget,
             implicit=checksumBuildRequirements
         )
 
-def clean_working_files(clean_build_files: bool, clean_target_files: bool):
+def clean_working_files(clean_work_files: bool, clean_target_files: bool):
     shutil.rmtree(BUILD_DIR, ignore_errors=True)
     shutil.rmtree(PERMUTER_DIR, ignore_errors=True)
     if os.path.exists(".splache"):
         os.remove(".splache")
 
-    if clean_build_files:
+    if clean_work_files:
         if os.path.exists("build.ninja"):
             os.remove("build.ninja")
         if os.path.exists("matching.ninja"):
@@ -591,22 +628,22 @@ def clean_working_files(clean_build_files: bool, clean_target_files: bool):
     if clean_target_files:
         shutil.rmtree(EXPECTED_DIR, ignore_errors=True)
 
-def extract_files(version: int):
-    print(f"Extracting files for version {GAMEVERSIONS[version].GAME_NAME_VERSION}")
+def extract_files(version: str):
+    print(f"Extracting files for version {version}")
     
-    targetAssets = f"{ASSETS_DIR}/{GAMEVERSIONS[version].GAME_SETUP_INFO.GAME_VERSION_DIR}"
-    targetRom    = f"{ROM_DIR}/{GAMEVERSIONS[version].GAME_SETUP_INFO.GAME_VERSION_DIR}"
+    targetAssets = f"{ASSETS_DIR}/{version}"
+    targetRom    = f"{ROM_DIR}/{version}"
     
     shutil.rmtree(targetAssets, ignore_errors=True)
     shutil.rmtree(targetRom, ignore_errors=True)
     
-    dumpsxisoFlags = f"-x {ROM_DIR}/{GAMEVERSIONS[version].GAME_SETUP_INFO.GAME_VERSION_DIR} -s {ROM_DIR}/{GAMEVERSIONS[version].GAME_SETUP_INFO.GAME_VERSION_DIR}/layout.xml {IMAGE_DIR}/{GAMEVERSIONS[version].GAME_SETUP_INFO.GAME_NAME}.bin"
+    dumpsxisoFlags = f"-x {ROM_DIR}/{version} -s {ROM_DIR}/{version}/layout.xml {IMAGE_DIR}/{RELEASES[version]["SER"]}.bin"
 
     os.system(f"{DUMPSXISO} {dumpsxisoFlags}")
     subprocess.call([PYTHON, f"{TOOLS_DIR}/silentassets/extract.py",
-    "-exe", f"{targetRom}/{GAMEVERSIONS[version].GAME_SETUP_INFO.GAME_FILE_EXE}",
-    "-fs", f"{targetRom}/{GAMEVERSIONS[version].GAME_SETUP_INFO.GAME_FILE_SILENT}",
-    "-fh", f"{targetRom}/{GAMEVERSIONS[version].GAME_SETUP_INFO.GAME_FILE_HILL}",
+    "-exe", f"{targetRom}/{RELEASES[version]["EXE"]}",
+    "-fs", f"{targetRom}/{GAMEFILE_SILENT}",
+    "-fh", f"{targetRom}/{GAMEFILE_HILL}",
     targetAssets])
 
 def splat_generate(yaml_path: str, generate_everything: bool):
@@ -618,73 +655,79 @@ def splat_generate(yaml_path: str, generate_everything: bool):
 def main():
     parser = argparse.ArgumentParser(description="Configure the project")
     parser.add_argument(
-        "-c", "--clean",
-        help="Clean build and permuter files",
-        action="store_true",
-    )
-    parser.add_argument(
         "-iso_e", "--iso_extract",
-        help="Extract game files",
+        help="Extract game files (Use -ver/--game_version to extract files from a specific version)",
         action="store_true"
-    )
-    parser.add_argument(
-        "-sc", "--skip_checksum",
-        help="Skip checksum",
-        action="store_true",
-    )
-    parser.add_argument(
-        "-nm", "--non_matching",
-        help="Compile functions labeled as Non Matching",
-        action="store_true",
     )
     parser.add_argument(
         "-obj", "--objdiff_config",
         help="Builds setup for Objdiff",
-        action="store_true",
+        action="store_true"
     )
     parser.add_argument(
         "-ver", "--game_version",
-        help="Extract and work under a specific version of the game (NOT IMPLEMENTED)",
+        help="Extract and work under a specific version of the game",
         type=str,
+        default="USA"
     )
     parser.add_argument(
         "-set", "--setup",
-        help="Setup individual overlays and/or the executable only",
+        help="Setup individual overlays and/or the executable only (Not usable if -s/--shiftable is used)",
         action="extend",
         nargs="+",
         type=str
     )
+    parser.add_argument(
+        "-sc", "--skip_checksum",
+        help="Skip checksum",
+        action="store_true"
+    )
+    parser.add_argument(
+        "-nm", "--non_matching",
+        help="Compile functions labeled as Non Matching",
+        action="store_true"
+    )
+    #parser.add_argument(
+    #    "-s", "--shiftable",
+    #    help="Compile build as shiftable (NOT IMPLEMENTED nor expect it soon :p)",
+    #    action="store_true"
+    #)
+    parser.add_argument(
+        "-j", "--jobs",
+        help="Multithreads",
+        type=int,
+        default=0
+    )
     args = parser.parse_args()
 
-    cleanCompilationFiles = args.clean or False
     skipChecksumOption    = args.skip_checksum or False
     objdiffConfigOption   = args.objdiff_config or False
     nonMatchingOption     = args.non_matching or False
-    gameVersionOption     = 0 # USA by default
+    #shiftableEnabled      = args.shiftable or False
+    threads               = args.jobs
+    gameVersionSel        = None
     yamlsPaths            = []
     yamlMaps              = []
     splitsYamlInfo        = []
     
-    if args.game_version != None:
-        for gameVersionInfo in GAMEVERSIONS:
-            if args.game_version.upper() == gameVersionInfo.GAME_NAME_VERSION:
-                print(f"Version selected: {gameVersionInfo.GAME_NAME_VERSION}")
-                gameVersionOption = gameVersionInfo.GAME_IDX
-                break
-        else:
-            print("Version not supported.")
-            sys.exit(1)
+    print(threads)
+    return
     
-    if cleanCompilationFiles:
-        print("Cleaning compilation files")
-        clean_working_files(False, False)
-        return
+    for rel in RELEASES:
+        if args.game_version.upper() == rel:
+            print(f"Version selected: {rel}")
+            gameVersionSel = rel
+            break
+    
+    if gameVersionSel == None:
+        print("Version not supported.")
+        sys.exit(1)
     
     if args.iso_extract:
-        extract_files(gameVersionOption)
+        extract_files(gameVersionSel)
         return
     
-    if args.setup == None:
+    if args.setup == None or shiftableEnabled == True:
         yamlsPaths.extend(YAML_EXECUTABLE)
         yamlsPaths.extend(YAML_ENGINE)
         yamlsPaths.extend(YAML_SCREENS)
@@ -696,7 +739,7 @@ def main():
         yamlMaps.extend(YAML_MAPS_5)
         yamlMaps.extend(YAML_MAPS_6)
         yamlMaps.extend(YAML_MAPS_7)
-        if gameVersionOption == 1:
+        if gameVersionSel == "EUR":
             yamlsPaths.extend(YAML_ITEMS)
             for yamlMap in yamlMaps:
                 for x in range(1,4):
@@ -709,7 +752,7 @@ def main():
             match lowerBinName:
                 case "exe":
                     yamlsPaths.extend(YAML_EXECUTABLE)
-                case "eng":
+                case "eng" | "bod":
                     yamlsPaths.extend(YAML_ENGINE)
                 case "bko":
                     yamlsPaths.extend([YAML_SCREENS[0]])
@@ -724,7 +767,7 @@ def main():
                 case "scr":
                     yamlsPaths.extend(YAML_SCREENS)
                 case "itm":
-                    if gameVersionOption == 1:
+                    if gameVersionSel == "EUR":
                         yamlsPaths.extend(YAML_ITEMS)
                     else:
                         print("ITEM overlays are only available for the European release.")
@@ -737,7 +780,7 @@ def main():
                     yamlMaps.extend(YAML_MAPS_5)
                     yamlMaps.extend(YAML_MAPS_6)
                     yamlMaps.extend(YAML_MAPS_7)
-                    if gameVersionOption == 1:
+                    if gameVersionSel == "EUR":
                         for yamlMap in yamlMaps:
                             for x in range(1,4):
                                 yamlsPaths.extend([f"{yamlMap[:-7]}{x}{yamlMap[-6:]}"])
@@ -756,22 +799,21 @@ def main():
                         print("Overlay(s) not found.")
                         sys.exit(1)
     
-    ##threads = []
-    ##for i in range(len(yamlsPaths)):
-    ##    path = f"{CONFIG_DIR}/{GAMEVERSIONS[gameVersionOption].GAME_SETUP_INFO.GAME_VERSION_DIR}/{yamlsPaths[i]}"
-    ##    t = threading.Thread(target=splat_generate, args=(path, objdiffConfigOption,))
-    ##    threads.append(t)
-    ##    t.start()
-    ##
-    ##for t in threads:
-    ##    t.join()
+    print("Cleaning compilation files")
+    clean_working_files(False, objdiffConfigOption)
     
-    clean_working_files(True, objdiffConfigOption)
-    
+    # Generates splits.
+    jobs = []
     for yamlInfo in yamlsPaths:
-        path = f"{CONFIG_DIR}/{GAMEVERSIONS[gameVersionOption].GAME_SETUP_INFO.GAME_VERSION_DIR}/{yamlInfo}"
+        path = f"{CONFIG_DIR}/{gameVersionSel}/{yamlInfo}"
         splitInfo = split_info.load([Path(path)])
-        splat_generate(path, objdiffConfigOption)
+        jobs.append(threading.Thread(target=splat_generate, args=(path, objdiffConfigOption)).start())
+        
+    
+    # Gets splits data.
+    for yamlInfo in yamlsPaths:
+        path = f"{CONFIG_DIR}/{gameVersionSel}/{yamlInfo}"
+        splitInfo = split_info.load([Path(path)])
         
         splitsEntries = []
         for segments in split.initialize_segments(splitInfo["segments"]):
@@ -779,11 +821,12 @@ def main():
         
         splitsYamlInfo.append(YAML_INFO([splitsEntries],
         splitInfo["options"]["basename"],
+        splitInfo["options"]["src_path"],
         splitInfo["options"]["ld_script_path"],
         splitInfo["options"]["undefined_funcs_auto_path"],
         splitInfo["options"]["undefined_syms_auto_path"]))
     
-    ninja_build(splitsYamlInfo, gameVersionOption, objdiffConfigOption, skipChecksumOption, nonMatchingOption)
+    ninja_build(splitsYamlInfo, gameVersionSel, objdiffConfigOption, skipChecksumOption, nonMatchingOption)
     
     if objdiffConfigOption:
         subprocess.call([PYTHON, "-m", "ninja", "-f", "objdiff.ninja"])
