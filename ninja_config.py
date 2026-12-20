@@ -7,7 +7,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import List
-import threading
+import concurrent.futures as con_fut
 
 import splat.scripts.split as split
 import splat.util.conf as split_info
@@ -646,11 +646,11 @@ def extract_files(version: str):
     "-fh", f"{targetRom}/{GAMEFILE_HILL}",
     targetAssets])
 
-def splat_generate(yaml_path: str, generate_everything: bool):
-    if generate_everything:
-        subprocess.call(["splat", "split", "--disassemble-all", "--make-full-disasm-for-code", yaml_path])
+def splat_generate(info):
+    if info[1] == True:
+        subprocess.call(["splat", "split", "--disassemble-all", "--make-full-disasm-for-code", info[0]])
     else:
-        subprocess.call(["splat", "split", "--disassemble-all", yaml_path])
+        subprocess.call(["splat", "split", "--disassemble-all", info[0]])
 
 def main():
     parser = argparse.ArgumentParser(description="Configure the project")
@@ -696,7 +696,7 @@ def main():
         "-j", "--jobs",
         help="Multithreads",
         type=int,
-        default=0
+        default=1
     )
     args = parser.parse_args()
 
@@ -709,9 +709,6 @@ def main():
     yamlsPaths            = []
     yamlMaps              = []
     splitsYamlInfo        = []
-    
-    print(threads)
-    return
     
     for rel in RELEASES:
         if args.game_version.upper() == rel:
@@ -802,13 +799,14 @@ def main():
     print("Cleaning compilation files")
     clean_working_files(False, objdiffConfigOption)
     
-    # Generates splits.
-    jobs = []
+    splat_args = []
+    
     for yamlInfo in yamlsPaths:
-        path = f"{CONFIG_DIR}/{gameVersionSel}/{yamlInfo}"
-        splitInfo = split_info.load([Path(path)])
-        jobs.append(threading.Thread(target=splat_generate, args=(path, objdiffConfigOption)).start())
-        
+       splat_args.append([f"{CONFIG_DIR}/{gameVersionSel}/{yamlInfo}", objdiffConfigOption])
+    
+    
+    with con_fut.ThreadPoolExecutor(max_workers=threads) as tasks:
+        tasks.map(splat_generate, splat_args)
     
     # Gets splits data.
     for yamlInfo in yamlsPaths:
