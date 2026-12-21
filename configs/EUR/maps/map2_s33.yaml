@@ -1,7 +1,7 @@
 name: The MAP2_S33 map overlay Spanish (MAP2_S33)
 sha1: 1168ec201cc0d56dfe527782b0b87bf5b88fc1d6
 options:
-  basename: MAP2_S33.bin
+  basename: MAP2_S33.BIN
   target_path: assets/EUR/VIN4/MAP2_S33.BIN
   base_path: ../../..
   platform: psx

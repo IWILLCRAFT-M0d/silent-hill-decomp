@@ -1,7 +1,7 @@
 name: The MAP3_S44 map overlay Italian (MAP3_S44)
 sha1: 355db5cbb577978125317b916501995d2d77363b
 options:
-  basename: MAP3_S44.bin
+  basename: MAP3_S44.BIN
   target_path: assets/EUR/VIN5/MAP3_S44.BIN
   base_path: ../../..
   platform: psx

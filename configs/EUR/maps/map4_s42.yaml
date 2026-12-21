@@ -1,7 +1,7 @@
 name: The MAP4_S42 map overlay Italian (MAP4_S42)
 sha1: 173eecb516795093855348a0ca7d1d2653d736d3
 options:
-  basename: MAP4_S42.bin
+  basename: MAP4_S42.BIN
   target_path: assets/EUR/VIN5/MAP4_S42.BIN
   base_path: ../../..
   platform: psx

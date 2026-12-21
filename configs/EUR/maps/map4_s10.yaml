@@ -1,7 +1,7 @@
 name: The MAP4_S10 map overlay German (MAP4_S10)
 sha1: 043a6d2f659dc829951eb34a0831d788546b650c
 options:
-  basename: MAP4_S10.bin
+  basename: MAP4_S10.BIN
   target_path: assets/EUR/VIN2/MAP4_S10.BIN
   base_path: ../../..
   platform: psx

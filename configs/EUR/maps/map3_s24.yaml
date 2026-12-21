@@ -1,7 +1,7 @@
 name: The MAP3_S24 map overlay French (MAP3_S24)
 sha1: ebe650a6672d68d678c59fad21f10cbb80dd8127
 options:
-  basename: MAP3_S24.bin
+  basename: MAP3_S24.BIN
   target_path: assets/EUR/VIN3/MAP3_S24.BIN
   base_path: ../../..
   platform: psx

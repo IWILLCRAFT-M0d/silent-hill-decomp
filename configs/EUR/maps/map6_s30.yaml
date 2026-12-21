@@ -1,7 +1,7 @@
 name: The MAP6_S30 map overlay Spanish (MAP6_S30)
 sha1: d9809e6e38fe60ef015f64f5f74b1f9673bc58e4
 options:
-  basename: MAP6_S30.bin
+  basename: MAP6_S30.BIN
   target_path: assets/EUR/VIN4/MAP6_S30.BIN
   base_path: ../../..
   platform: psx

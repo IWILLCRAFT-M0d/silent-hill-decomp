@@ -1,7 +1,7 @@
 name: The MAP0_S21 map overlay French (MAP0_S21)
 sha1: 50f136d20e08cf9ac41605ee9d800f670f5d6673
 options:
-  basename: MAP0_S21.bin
+  basename: MAP0_S21.BIN
   target_path: assets/EUR/VIN3/MAP0_S21.BIN
   base_path: ../../..
   platform: psx

@@ -1,7 +1,7 @@
 name: The MAP0_S22 map overlay French (MAP0_S22)
 sha1: 5cb30367851e1c5c048fd4ecc7833ef7a608a0b3
 options:
-  basename: MAP0_S22.bin
+  basename: MAP0_S22.BIN
   target_path: assets/EUR/VIN3/MAP0_S22.BIN
   base_path: ../../..
   platform: psx

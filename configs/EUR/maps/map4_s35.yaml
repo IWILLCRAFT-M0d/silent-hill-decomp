@@ -1,7 +1,7 @@
 name: The MAP4_S35 map overlay Spanish (MAP4_S35)
 sha1: 63111935ec2e8330897179575d75092eb16b456e
 options:
-  basename: MAP4_S35.bin
+  basename: MAP4_S35.BIN
   target_path: assets/EUR/VIN4/MAP4_S35.BIN
   base_path: ../../..
   platform: psx

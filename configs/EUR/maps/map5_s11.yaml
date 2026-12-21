@@ -1,7 +1,7 @@
 name: The MAP5_S11 map overlay German (MAP5_S11)
 sha1: 3084543abea4004356b97b2e8abca73cfaed573c
 options:
-  basename: MAP5_S11.bin
+  basename: MAP5_S11.BIN
   target_path: assets/EUR/VIN2/MAP5_S11.BIN
   base_path: ../../..
   platform: psx

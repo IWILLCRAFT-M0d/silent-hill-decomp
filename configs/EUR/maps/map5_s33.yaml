@@ -1,7 +1,7 @@
 name: The MAP5_S33 map overlay Spanish (MAP5_S33)
 sha1: 59dd869ffb275797c6f61ca4a9215092664bded0
 options:
-  basename: MAP5_S33.bin
+  basename: MAP5_S33.BIN
   target_path: assets/EUR/VIN4/MAP5_S33.BIN
   base_path: ../../..
   platform: psx

@@ -45,6 +45,7 @@ class YAML_INFO:
     SPLIT_LINKER: str
     SPLIT_UNDEF_FUN: str
     SPLIT_UNDEF_SYM: str
+    SPLIT_YAML_PATH: str
 
 YAML_EXECUTABLE = ["main.yaml"]
 YAML_ENGINE = ["bodyprog.yaml"]
@@ -63,64 +64,319 @@ YAML_ITEMS = [
     "items/item_itl.yaml",
     "items/item_spn.yaml"
 ]
-YAML_MAPS_0 = [
-    "maps/map0_s00.yaml",
-    "maps/map0_s01.yaml",
-    "maps/map0_s02.yaml"
-]
-YAML_MAPS_1 = [
-    "maps/map1_s00.yaml",
-    "maps/map1_s01.yaml",
-    "maps/map1_s02.yaml",
-    "maps/map1_s03.yaml",
-    "maps/map1_s04.yaml",
-    "maps/map1_s05.yaml",
-    "maps/map1_s06.yaml"
-]
-YAML_MAPS_2 = [
-    "maps/map2_s00.yaml",
-    "maps/map2_s01.yaml",
-    "maps/map2_s02.yaml",
-    "maps/map2_s03.yaml",
-    "maps/map2_s04.yaml"
-]
-YAML_MAPS_3 = [
-    "maps/map3_s00.yaml",
-    "maps/map3_s01.yaml",
-    "maps/map3_s02.yaml",
-    "maps/map3_s03.yaml",
-    "maps/map3_s04.yaml",
-    "maps/map3_s05.yaml",
-    "maps/map3_s06.yaml"
-]
-YAML_MAPS_4 = [
-    "maps/map4_s00.yaml",
-    "maps/map4_s01.yaml",
-    "maps/map4_s02.yaml",
-    "maps/map4_s03.yaml",
-    "maps/map4_s04.yaml",
-    "maps/map4_s05.yaml",
-    "maps/map4_s06.yaml"
-]
-YAML_MAPS_5 = [
-    "maps/map5_s00.yaml",
-    "maps/map5_s01.yaml",
-    "maps/map5_s02.yaml",
-    "maps/map5_s03.yaml"
-]
-YAML_MAPS_6 = [
-    "maps/map6_s00.yaml",
-    "maps/map6_s01.yaml",
-    "maps/map6_s02.yaml",
-    "maps/map6_s03.yaml",
-    "maps/map6_s04.yaml",
-    "maps/map6_s05.yaml"
-]
-YAML_MAPS_7 = [
-    "maps/map7_s00.yaml",
-    "maps/map7_s01.yaml",
-    "maps/map7_s02.yaml",
-    "maps/map7_s03.yaml"
+
+YAML_MAPS = [
+    [
+        [
+            Path("maps", "map0_s00.yaml"),
+            Path("maps", "map0_s01.yaml"),
+            Path("maps", "map0_s02.yaml")
+        ],
+        [
+            Path("maps", "map0_s10.yaml"),
+            Path("maps", "map0_s11.yaml"),
+            Path("maps", "map0_s12.yaml")
+        ],
+        [
+            Path("maps", "map0_s20.yaml"),
+            Path("maps", "map0_s21.yaml"),
+            Path("maps", "map0_s22.yaml")
+        ],
+        [
+            Path("maps", "map0_s30.yaml"),
+            Path("maps", "map0_s31.yaml"),
+            Path("maps", "map0_s32.yaml")
+        ],
+        [
+            Path("maps", "map0_s40.yaml"),
+            Path("maps", "map0_s41.yaml"),
+            Path("maps", "map0_s42.yaml")
+        ]
+    ],
+    [
+        [
+            Path("maps", "map1_s00.yaml"),
+            Path("maps", "map1_s01.yaml"),
+            Path("maps", "map1_s02.yaml"),
+            Path("maps", "map1_s03.yaml"),
+            Path("maps", "map1_s04.yaml"),
+            Path("maps", "map1_s05.yaml"),
+            Path("maps", "map1_s06.yaml")
+        ],
+        [
+            Path("maps", "map1_s10.yaml"),
+            Path("maps", "map1_s11.yaml"),
+            Path("maps", "map1_s12.yaml"),
+            Path("maps", "map1_s13.yaml"),
+            Path("maps", "map1_s14.yaml"),
+            Path("maps", "map1_s15.yaml"),
+            Path("maps", "map1_s16.yaml")
+        ],
+        [
+            Path("maps", "map1_s20.yaml"),
+            Path("maps", "map1_s21.yaml"),
+            Path("maps", "map1_s22.yaml"),
+            Path("maps", "map1_s23.yaml"),
+            Path("maps", "map1_s24.yaml"),
+            Path("maps", "map1_s25.yaml"),
+            Path("maps", "map1_s26.yaml")
+        ],
+        [
+            Path("maps", "map1_s30.yaml"),
+            Path("maps", "map1_s31.yaml"),
+            Path("maps", "map1_s32.yaml"),
+            Path("maps", "map1_s33.yaml"),
+            Path("maps", "map1_s34.yaml"),
+            Path("maps", "map1_s35.yaml"),
+            Path("maps", "map1_s36.yaml")
+        ],
+        [
+            Path("maps", "map1_s40.yaml"),
+            Path("maps", "map1_s41.yaml"),
+            Path("maps", "map1_s42.yaml"),
+            Path("maps", "map1_s43.yaml"),
+            Path("maps", "map1_s44.yaml"),
+            Path("maps", "map1_s45.yaml"),
+            Path("maps", "map1_s46.yaml")
+        ]
+    ],
+    [
+        [
+            Path("maps", "map2_s00.yaml"),
+            Path("maps", "map2_s01.yaml"),
+            Path("maps", "map2_s02.yaml"),
+            Path("maps", "map2_s03.yaml"),
+            Path("maps", "map2_s04.yaml")
+        ],
+        [
+            Path("maps", "map2_s10.yaml"),
+            Path("maps", "map2_s11.yaml"),
+            Path("maps", "map2_s12.yaml"),
+            Path("maps", "map2_s13.yaml"),
+            Path("maps", "map2_s14.yaml")
+        ],
+        [
+            Path("maps", "map2_s20.yaml"),
+            Path("maps", "map2_s21.yaml"),
+            Path("maps", "map2_s22.yaml"),
+            Path("maps", "map2_s23.yaml"),
+            Path("maps", "map2_s24.yaml")
+        ],
+        [
+            Path("maps", "map2_s30.yaml"),
+            Path("maps", "map2_s31.yaml"),
+            Path("maps", "map2_s32.yaml"),
+            Path("maps", "map2_s33.yaml"),
+            Path("maps", "map2_s34.yaml")
+        ],
+        [
+            Path("maps", "map2_s40.yaml"),
+            Path("maps", "map2_s41.yaml"),
+            Path("maps", "map2_s42.yaml"),
+            Path("maps", "map2_s43.yaml"),
+            Path("maps", "map2_s44.yaml")
+        ]
+    ],
+    [
+        [
+            Path("maps", "map3_s00.yaml"),
+            Path("maps", "map3_s01.yaml"),
+            Path("maps", "map3_s02.yaml"),
+            Path("maps", "map3_s03.yaml"),
+            Path("maps", "map3_s04.yaml"),
+            Path("maps", "map3_s05.yaml"),
+            Path("maps", "map3_s06.yaml")
+        ],
+        [
+            Path("maps", "map3_s10.yaml"),
+            Path("maps", "map3_s11.yaml"),
+            Path("maps", "map3_s12.yaml"),
+            Path("maps", "map3_s13.yaml"),
+            Path("maps", "map3_s14.yaml"),
+            Path("maps", "map3_s15.yaml"),
+            Path("maps", "map3_s16.yaml")
+        ],
+        [
+            Path("maps", "map3_s20.yaml"),
+            Path("maps", "map3_s21.yaml"),
+            Path("maps", "map3_s22.yaml"),
+            Path("maps", "map3_s23.yaml"),
+            Path("maps", "map3_s24.yaml"),
+            Path("maps", "map3_s25.yaml"),
+            Path("maps", "map3_s26.yaml")
+        ],
+        [
+            Path("maps", "map3_s30.yaml"),
+            Path("maps", "map3_s31.yaml"),
+            Path("maps", "map3_s32.yaml"),
+            Path("maps", "map3_s33.yaml"),
+            Path("maps", "map3_s34.yaml"),
+            Path("maps", "map3_s35.yaml"),
+            Path("maps", "map3_s36.yaml")
+        ],
+        [
+            Path("maps", "map3_s40.yaml"),
+            Path("maps", "map3_s41.yaml"),
+            Path("maps", "map3_s42.yaml"),
+            Path("maps", "map3_s43.yaml"),
+            Path("maps", "map3_s44.yaml"),
+            Path("maps", "map3_s45.yaml"),
+            Path("maps", "map3_s46.yaml")
+        ]
+    ],
+    [
+        [
+            Path("maps", "map4_s00.yaml"),
+            Path("maps", "map4_s01.yaml"),
+            Path("maps", "map4_s02.yaml"),
+            Path("maps", "map4_s03.yaml"),
+            Path("maps", "map4_s04.yaml"),
+            Path("maps", "map4_s05.yaml"),
+            Path("maps", "map4_s06.yaml")
+        ],
+        [
+            Path("maps", "map4_s10.yaml"),
+            Path("maps", "map4_s11.yaml"),
+            Path("maps", "map4_s12.yaml"),
+            Path("maps", "map4_s13.yaml"),
+            Path("maps", "map4_s14.yaml"),
+            Path("maps", "map4_s15.yaml"),
+            Path("maps", "map4_s16.yaml")
+        ],
+        [
+            Path("maps", "map4_s20.yaml"),
+            Path("maps", "map4_s21.yaml"),
+            Path("maps", "map4_s22.yaml"),
+            Path("maps", "map4_s23.yaml"),
+            Path("maps", "map4_s24.yaml"),
+            Path("maps", "map4_s25.yaml"),
+            Path("maps", "map4_s26.yaml")
+        ],
+        [
+            Path("maps", "map4_s30.yaml"),
+            Path("maps", "map4_s31.yaml"),
+            Path("maps", "map4_s32.yaml"),
+            Path("maps", "map4_s33.yaml"),
+            Path("maps", "map4_s34.yaml"),
+            Path("maps", "map4_s35.yaml"),
+            Path("maps", "map4_s36.yaml")
+        ],
+        [
+            Path("maps", "map4_s40.yaml"),
+            Path("maps", "map4_s41.yaml"),
+            Path("maps", "map4_s42.yaml"),
+            Path("maps", "map4_s43.yaml"),
+            Path("maps", "map4_s44.yaml"),
+            Path("maps", "map4_s45.yaml"),
+            Path("maps", "map4_s46.yaml")
+        ]
+    ],
+    [
+        [
+            Path("maps", "map5_s00.yaml"),
+            Path("maps", "map5_s01.yaml"),
+            Path("maps", "map5_s02.yaml"),
+            Path("maps", "map5_s03.yaml")
+        ],
+        [
+            Path("maps", "map5_s10.yaml"),
+            Path("maps", "map5_s11.yaml"),
+            Path("maps", "map5_s12.yaml"),
+            Path("maps", "map5_s13.yaml")
+        ],
+        [
+            Path("maps", "map5_s20.yaml"),
+            Path("maps", "map5_s21.yaml"),
+            Path("maps", "map5_s22.yaml"),
+            Path("maps", "map5_s23.yaml")
+        ],
+        [
+            Path("maps", "map5_s30.yaml"),
+            Path("maps", "map5_s31.yaml"),
+            Path("maps", "map5_s32.yaml"),
+            Path("maps", "map5_s33.yaml")
+        ],
+        [
+            Path("maps", "map5_s40.yaml"),
+            Path("maps", "map5_s41.yaml"),
+            Path("maps", "map5_s42.yaml"),
+            Path("maps", "map5_s43.yaml")
+        ]
+    ],
+    [
+        [
+            Path("maps", "map6_s00.yaml"),
+            Path("maps", "map6_s01.yaml"),
+            Path("maps", "map6_s02.yaml"),
+            Path("maps", "map6_s03.yaml"),
+            Path("maps", "map6_s04.yaml"),
+            Path("maps", "map6_s05.yaml")
+        ],
+        [
+            Path("maps", "map6_s10.yaml"),
+            Path("maps", "map6_s11.yaml"),
+            Path("maps", "map6_s12.yaml"),
+            Path("maps", "map6_s13.yaml"),
+            Path("maps", "map6_s14.yaml"),
+            Path("maps", "map6_s15.yaml")
+        ],
+        [
+            Path("maps", "map6_s20.yaml"),
+            Path("maps", "map6_s21.yaml"),
+            Path("maps", "map6_s22.yaml"),
+            Path("maps", "map6_s23.yaml"),
+            Path("maps", "map6_s24.yaml"),
+            Path("maps", "map6_s25.yaml")
+        ],
+        [
+            Path("maps", "map6_s30.yaml"),
+            Path("maps", "map6_s31.yaml"),
+            Path("maps", "map6_s32.yaml"),
+            Path("maps", "map6_s33.yaml"),
+            Path("maps", "map6_s34.yaml"),
+            Path("maps", "map6_s35.yaml")
+        ],
+        [
+            Path("maps", "map6_s40.yaml"),
+            Path("maps", "map6_s41.yaml"),
+            Path("maps", "map6_s42.yaml"),
+            Path("maps", "map6_s43.yaml"),
+            Path("maps", "map6_s44.yaml"),
+            Path("maps", "map6_s45.yaml")
+        ]
+    ],
+    [
+        [
+            Path("maps", "map7_s00.yaml"),
+            Path("maps", "map7_s01.yaml"),
+            Path("maps", "map7_s02.yaml"),
+            Path("maps", "map7_s03.yaml")
+        ],
+        [
+            Path("maps", "map7_s10.yaml"),
+            Path("maps", "map7_s11.yaml"),
+            Path("maps", "map7_s12.yaml"),
+            Path("maps", "map7_s13.yaml")
+        ],
+        [
+            Path("maps", "map7_s20.yaml"),
+            Path("maps", "map7_s21.yaml"),
+            Path("maps", "map7_s22.yaml"),
+            Path("maps", "map7_s23.yaml")
+        ],
+        [
+            Path("maps", "map7_s30.yaml"),
+            Path("maps", "map7_s31.yaml"),
+            Path("maps", "map7_s32.yaml"),
+            Path("maps", "map7_s33.yaml")
+        ],
+        [
+            Path("maps", "map7_s40.yaml"),
+            Path("maps", "map7_s41.yaml"),
+            Path("maps", "map7_s42.yaml"),
+            Path("maps", "map7_s43.yaml")
+        ]
+    ]
 ]
 
 # OS specific
@@ -135,25 +391,26 @@ elif sys.platform == "win32":
 ASSETS_DIR    = "assets"
 ASM_DIR       = "asm"
 LINKER_DIR    = "linkers"
-EXPECTED_DIR  = "expected"
+EXPECTED_DIR  = Path("expected")
 CONFIG_DIR    = "configs"
 TOOLS_DIR     = Path("tools")
 ROM_DIR       = Path("rom")
 BUILD_DIR     = "build"
+SRC_DIR       = "src"
 PERMUTER_DIR  = "permuter"
 WIN_TOOLS_DIR = TOOLS_DIR / "win-build"
 
 # Tools and sub-directories
 
 if sys.platform in ["linux", 'linux2']:
-    PYTHON = "python"
+    PYTHON = "python3"
     CROSS  = "mips-linux-gnu"
     CPP    = f"{CROSS}-cpp"
     CC     = str(TOOLS_DIR / "gcc-2.8.1-psx" / "cc1")
     CC272  = str(TOOLS_DIR / "gcc-2.7.2-cdk" / "cc1")
     ICONV  = f"{PYTHON} {str(TOOLS_DIR / "iconv_sjis_wrapper.py")}"
 elif sys.platform == "win32":
-    PYTHON = "python3"
+    PYTHON = "python"
     CROSS  = str( WIN_TOOLS_DIR / "binutils" / "mips-linux-gnu")
     CPP    = str( WIN_TOOLS_DIR / "gcc-win" / "bin" / "gcc.exe")
     CC     = str(TOOLS_DIR / "gcc-psx" / "cc1psx.exe")
@@ -189,7 +446,9 @@ DL_EXE_FLAGS    = "-G8"
 DL_OVL_FLAGS    = "-G0"
 
 # Compilation flags (Tool specific)
-# Note - MASPSX: Some of the files from SD library modifies the parameters, see `ninja_setup_list_add_source`
+# Note - MASPSX:
+# Some files from SD library requires additional flags and currently only a few overlays uses `COMMON` segment.
+# See `ninja_setup_list_add_source`.
 CPP_FLAGS = f"{INCLUDE_FLAGS} -D_LANGUAGE_C -DUSE_INCLUDE_ASM -P -MMD -MP -undef -Wall -lang-c -nostdinc"
 if sys.platform == "linux" or sys.platform == "linux2":
     ICONV_FLAGS = f"-f UTF-8 -t $FORMAT $in -o $out"
@@ -206,59 +465,61 @@ TARGETS_POSTBUILD = ["main", "bodyprog", "screens/b_konami", "screens/stf_roll",
 
 TARGETS_COMMON = ["bodyprog", "screens/stf_roll"]
 
-def ninja_setup_list_add_source(target_path: str, source_path: str, ninjaFile, objdiff_file, non_matching_enabled: bool, game_version: str, is_main: bool):
+def ninja_setup_list_add_source(target_path: str, source_path: str, ninjaFile, objdiff_file, non_matching_enabled: bool, game_version: str, comm_enabled: bool = False, lang_id: int = 0):
     
-    skipAsm       = False
-    src_path      = Path(source_path)
-    src_path_name = src_path.name
+    skipAsm   = False
+    src_path  = Path(source_path)
+    src_file  = src_path.name
+    trgt_path = Path(target_path)
+    
+    isMain    = True if src_path.is_relative_to(Path(SRC_DIR, "main"))                else False
+    isMap     = True if src_path.is_relative_to(Path(SRC_DIR, "maps"))                else False
+    islibkPad = True if src_path.is_relative_to(Path(SRC_DIR, "bodyprog", "libkpad")) else False
+    isScreen  = True if src_path.is_relative_to(Path(SRC_DIR, "screens"))             else False
+    langsStr  = ["ENG", "GER", "FRN", "SPN", "ITL"]
+    
+    if isMap and game_version == "EUR":
+        map      = (re.search(r"map\d_s\d\d", source_path)[0]).upper()
+        mapFlag  = f"-D{map}"
+        langFlag = f"-DLANG_{langsStr[lang_id]}"
     
     if objdiff_file != None:
         skipAsm = True
         non_matching_enabled = True
-        if sys.platform == "linux" or sys.platform == "linux2":
-            source_target_path = re.sub(r"^src", fr"asm/{game_version}", source_path)
-        elif sys.platform == "win32":
-            source_target_path = re.sub(r"^src", fr"asm\\{game_version}", source_path)
-        source_target_path = re.sub(r".c$", r".s", source_target_path)
-        if sys.platform == "linux" or sys.platform == "linux2":
-            expected_path = re.sub(fr"^build/{game_version}/src", fr"expected/{game_version}", target_path)
-        elif sys.platform == "win32":
-            expected_path = re.sub(fr"^build\\{game_version}\\src", fr"expected\\{game_version}", target_path)
         
-        if os.path.exists(source_target_path):
-            if is_main:
-                objdiff_file.build(outputs=f"{expected_path}.s.o", rule="as", inputs=source_target_path,
-                    variables={
-                        "DLFLAG": DL_EXE_FLAGS
-                    }
-                )
-            else:
-                objdiff_file.build(outputs=f"{expected_path}.s.o", rule="as", inputs=source_target_path,
-                    variables={
-                        "DLFLAG": DL_OVL_FLAGS
-                    }
-                )
+        source_target_path = Path(ASM_DIR, game_version, src_path.relative_to(SRC_DIR, walk_up=True).with_suffix(".s"))
+        
+        if isMap and game_version == "EUR" and lang_id != 0:
+            expected_path = str(Path(EXPECTED_DIR, game_version, trgt_path.relative_to(Path(BUILD_DIR, game_version), walk_up=True).with_suffix(".s.o")))
+        else:
+            expected_path = str(Path(EXPECTED_DIR, game_version, trgt_path.relative_to(Path(BUILD_DIR, game_version, SRC_DIR), walk_up=True).with_suffix(".s.o")))
+        
+        if src_path.exists() and source_target_path.exists():
+            objdiff_file.build(outputs=expected_path, rule="as", inputs=str(source_target_path),
+                variables={
+                    "DLFLAG": DL_EXE_FLAGS if isMain else DL_OVL_FLAGS
+                }
+            )
+        
         else:
             return
-    
-    islibkPad = True if src_path.is_relative_to(Path("./src/bodyprog/libkpad")) else False    
-    isMap     = True if src_path.is_relative_to(Path("./src/maps")) else False
-    isScreen  = True if src_path.is_relative_to(Path("./src/screens")) else False
         
     
     # ////////////////////////////////
     # PRE-PROCESSOR RULES
     # ////////////////////////////////
     
-    # Checks if the path indicates that the source file comes from a map file
-    # in order to asign map flag
+    # Checks:
+    # - Enable specific map flags
+    # - `SKIP_ASM` and `NON_MATCHING` flags
     ninjaFile.build(
         outputs=f"{target_path}.i", rule="cpp", inputs=source_path,
         variables={
             "VERSION":         f"-DVER_{game_version}",
-            "MAPIDFLAG":       f"-D{(re.search(r"map\d_s\d\d", source_path)[0]).upper()}" if isMap else None,
-            "SKIPASMFLAG":     "-DSKIP_ASM" if skipAsm else None,
-            "NONMATCHINGFLAG": "-DNON_MATCHING" if non_matching_enabled else None
+            "LANG":            langFlag         if isMap and game_version == "EUR" else None,
+            "MAPIDFLAG":       mapFlag          if isMap                           else None,
+            "SKIPASMFLAG":     "-DSKIP_ASM"     if skipAsm                         else None,
+            "NONMATCHINGFLAG": "-DNON_MATCHING" if non_matching_enabled            else None
         }
     )    
     
@@ -267,19 +528,19 @@ def ninja_setup_list_add_source(target_path: str, source_path: str, ninjaFile, o
     # ////////////////////////////////
     
     # Checks:
-    # Enables `SHIFT-JIS` or `ISO-8859-1` (for PAL release) conversion if any of these files is detected:
-    # Assign proper DL flag for the executable or the overlays
-    # Assign proper compiler version for the `libkpad` compilation
+    # - Enables `SHIFT-JIS` or `ISO-8859-1` (for PAL release) conversion (excepting for `memcard.c`)
+    # - Assign proper DL flag for the executable or the overlays
+    # - Assign proper compiler version for the `libkpad` compilation
     ninjaFile.build(
         outputs=f"{target_path}.sjis.i", rule="iconv", inputs=f"{target_path}.i", implicit=f"{target_path}.i",
         variables={
-            "FORMAT": "ISO-8859-1" if game_version == "EUR" else "SHIFT-JIS"
+            "FORMAT": "ISO-8859-1" if game_version == "EUR" and src_file != "memcard.c" else "SHIFT-JIS"
         }
     )
     ninjaFile.build(
         outputs=f"{target_path}.c.s", rule="cc" if islibkPad == False else "cc272", inputs=f"{target_path}.sjis.i", implicit=f"{target_path}.sjis.i",
         variables={
-            "DLFLAG": DL_OVL_FLAGS if is_main == False and islibkPad == False else DL_EXE_FLAGS
+            "DLFLAG": DL_OVL_FLAGS if isMain == False and islibkPad == False else DL_EXE_FLAGS
         }
     )
     
@@ -296,15 +557,16 @@ def ninja_setup_list_add_source(target_path: str, source_path: str, ninjaFile, o
     ninjaFile.build(
         outputs=f"{target_path}.c.o", rule="maspsx", inputs=f"{target_path}.c.s", implicit=f"{target_path}.c.s",
         variables={
-            "EXPANDIVFLAG": "--expand-div" if src_path_name == "smf_mid.c" or src_path_name == "smf_io.c" else None,
-            "DLFLAG":       DL_OVL_FLAGS   if is_main == False and islibkPad == False                      else DL_EXE_FLAGS,
-            "MASPSXVER":    MASPSX_VER     if islibkPad == False                                          else "2.67"
+            "EXPANDIVFLAG": "--expand-div"       if src_file == "smf_mid.c" or src_file == "smf_io.c" else None,
+            "DLFLAG":       DL_OVL_FLAGS         if isMain == False and islibkPad == False            else DL_EXE_FLAGS,
+            "MASPSXVER":    MASPSX_VER           if islibkPad == False                                else "2.67",
+            "COMMFLAG":     "--use-comm-section" if comm_enabled                                      else ""
         }
     )
     
     
     if objdiff_file != None:
-        return f"{expected_path}.s.o"
+        return expected_path
 
 def ninja_write_rules(rulesNinjaName: str, gameVer: str):    
     
@@ -327,7 +589,7 @@ def ninja_write_rules(rulesNinjaName: str, gameVer: str):
     
     ninjaRulesFile.rule(
         "cpp", description="cpp $in",
-        command=f"{CPP} -P -MMD -MP -MT $out -MF $out.d {CPP_FLAGS} $VERSION $MAPIDFLAG $SKIPASMFLAG $NONMATCHINGFLAG -o $out $in",
+        command=f"{CPP} -P -MMD -MP -MT $out -MF $out.d {CPP_FLAGS} $LANG $VERSION $MAPIDFLAG $SKIPASMFLAG $NONMATCHINGFLAG -o $out $in",
         depfile="$out.d"
     )
 
@@ -343,7 +605,7 @@ def ninja_write_rules(rulesNinjaName: str, gameVer: str):
 
     ninjaRulesFile.rule(
         "maspsx", description="maspsx $in",
-        command=f"{MASPSX} {MASPSX_FLAGS} --aspsx-version=$MASPSXVER $EXPANDIVFLAG {AS_FLAGS} $DLFLAG -o $out $in",
+        command=f"{MASPSX} {MASPSX_FLAGS} --aspsx-version=$MASPSXVER $EXPANDIVFLAG {AS_FLAGS} $COMMFLAG $DLFLAG -o $out $in",
     )
     
     ninjaRulesFile.rule(
@@ -379,7 +641,7 @@ def ninja_write_rules(rulesNinjaName: str, gameVer: str):
     
     ninjaRulesFile.rule(
         "psylink_commons", description="psylink_commons $in",
-        command=f"{POSTBUILD} $TARGET",
+        command=f"{PYTHON} {PSYLINK_COMMONS} --yaml $YAML $in $out $OBJS",
     )
     
     ninjaRulesFile.rule(
@@ -389,8 +651,9 @@ def ninja_write_rules(rulesNinjaName: str, gameVer: str):
 
 def ninja_build(split_entries, game_version: str, objdiff_mode: bool, skip_checksum: bool, non_matching: bool):
     
-    elfBuildRequirements      = []
-    entriesPaths              = []
+    elfBuildRequirements = []
+    entriesPaths         = []
+    commObjs             = []
     
     checksumBuildRequirements = []
     objdiffConfigRequirements = []
@@ -412,12 +675,25 @@ def ninja_build(split_entries, game_version: str, objdiff_mode: bool, skip_check
     
     ninjaFile.include(rulesNinja)
     
-    for split_config in split_entries:        
-        for split_entry in split_config.SPLIT_ENTRIES:
+    
+    
+    for splitConfig in split_entries:
+        fixCOMM = False
+        
+        if "MAP" in splitConfig.SPLIT_BASENAME and game_version == "EUR":
+            mapLangIdx = int(splitConfig.SPLIT_BASENAME[-6:-5])
+        else:
+            mapLangIdx = 0
+        
+        for target in TARGETS_COMMON:
             
-            isMain = True if split_config.SPLIT_BASENAME == "main" else False
+            if target in splitConfig.SPLIT_SRC and "items" not in splitConfig.SPLIT_SRC:
+                fixCOMM = True
+        
+        for splitEntry in splitConfig.SPLIT_ENTRIES:
             
-            for entry in split_entry:
+                
+            for entry in splitEntry:
                 seg = entry.segment
                 
                 if entry.object_path is None:
@@ -426,22 +702,30 @@ def ninja_build(split_entries, game_version: str, objdiff_mode: bool, skip_check
                 if seg.type[0] == ".":
                     continue
                 
-                source_path = str(entry.src_paths[0])
-                target_path = str(entry.object_path)
+                sourcePath = str(entry.src_paths[0])
+                targetPath = str(entry.object_path)
                 
                 match seg.type:
                     case "asm" | "data" | "sdata" | "bss" | "sbss" | "rodata" | "header" | "hasm":
-                        ninjaFile.build(outputs=target_path, rule="as", inputs=source_path, variables={ "DLFLAG": DL_OVL_FLAGS if isMain == False else DL_EXE_FLAGS } )
+                        ninjaFile.build(
+                            outputs=targetPath,
+                            rule="as",
+                            inputs=sourcePath,
+                            variables={ "DLFLAG": DL_OVL_FLAGS if splitConfig.SPLIT_BASENAME == "main" else DL_EXE_FLAGS }
+                        )
                         
                     case "c":
-                        target_path_no_ext = target_path.removesuffix(".c.o")
-                        ninja_setup_list_add_source(target_path_no_ext, source_path, ninjaFile, None, non_matching, game_version, isMain)
+                        targetPathNoExt = targetPath.removesuffix(".c.o")
+                        ninja_setup_list_add_source(targetPathNoExt, sourcePath, ninjaFile, None, non_matching, game_version, fixCOMM, mapLangIdx)
+                        
+                        commObjs.append(targetPath)
                         
                         if objdiff_mode:
-                            temp = ninja_setup_list_add_source(target_path_no_ext, source_path, ninjaNonmatchingFile, ninjaDiffFile, True, game_version, isMain)
-                            if temp != None: objdiffConfigRequirements.append(temp)
+                            reqObj = ninja_setup_list_add_source(targetPathNoExt, sourcePath, ninjaNonmatchingFile, ninjaDiffFile, True, game_version, False, mapLangIdx)
+                            if reqObj != None:
+                                objdiffConfigRequirements.append(reqObj)
                     case "bin":
-                        ninjaFile.build(outputs=target_path, rule="ld", inputs=source_path)
+                        ninjaFile.build(outputs=targetPath, rule="ld", inputs=sourcePath)
                     case "lib" | "o":
                         """Did you know that Silent Hill: Homecoming was meant to
                         have a section where Alex would have to go through a forest
@@ -455,26 +739,51 @@ def ninja_build(split_entries, game_version: str, objdiff_mode: bool, skip_check
                         sys.exit(1)
                 
                 
-                elfBuildRequirements.append(target_path)
+                elfBuildRequirements.append(targetPath)
         
-        output = f"{BUILD_DIR}/{game_version}/out"
-        match split_config.SPLIT_BASENAME:
+        output = Path(BUILD_DIR, game_version, "out")
+        
+        match splitConfig.SPLIT_BASENAME:
             case "BODYPROG.BIN" | "B_KONAMI.BIN":
-                split_config.SPLIT_BASENAME = f"1ST/{split_config.SPLIT_BASENAME}"
-                output = f"{output}/{split_config.SPLIT_BASENAME}"
+                output = output / "1ST" / splitConfig.SPLIT_BASENAME
             case "main":
-                output = f"{output}/{RELEASES[game_version]["EXE"]}"
+                output = output / RELEASES[game_version]["EXE"]
             case _:
-                split_config.SPLIT_BASENAME = f"VIN/{split_config.SPLIT_BASENAME}"
-                output = f"{output}/{split_config.SPLIT_BASENAME}"
+                if game_version == "EUR":
+                    
+                    match mapLangIdx:
+                        case 0:
+                            output = output / "VIN" / splitConfig.SPLIT_BASENAME
+                        case _:
+                            output = output / f"VIN{mapLangIdx+1}" / splitConfig.SPLIT_BASENAME
+                    
+                else:
+                    output = output / "VIN" / splitConfig.SPLIT_BASENAME
+        
+        output = str(output)
+        
+        if fixCOMM:
+            finallink = str(Path(BUILD_DIR, game_version, LINKER_DIR,) / Path(splitConfig.SPLIT_LINKER).relative_to(Path(LINKER_DIR, game_version)))
+            ninjaFile.build(
+                outputs=finallink,
+                rule="psylink_commons",
+                inputs=splitConfig.SPLIT_LINKER,
+                implicit=commObjs,
+                variables={
+                    "YAML": splitConfig.SPLIT_YAML_PATH,
+                    "OBJS": commObjs
+                }
+            )
+        else:
+            finallink = str(splitConfig.SPLIT_LINKER)
         
         ninjaFile.build(
             outputs=f"{output}.elf",
             rule="elf",
-            inputs=split_config.SPLIT_LINKER,
+            inputs=finallink,
             variables={
-                "undef_sym_path": split_config.SPLIT_UNDEF_SYM,
-                "undef_fun_path": split_config.SPLIT_UNDEF_FUN
+                "undef_sym_path": splitConfig.SPLIT_UNDEF_SYM,
+                "undef_fun_path": splitConfig.SPLIT_UNDEF_FUN
             },
             implicit=elfBuildRequirements
         )
@@ -488,7 +797,7 @@ def ninja_build(split_entries, game_version: str, objdiff_mode: bool, skip_check
         var = False
         for target in TARGETS_POSTBUILD:
             
-            if target in split_config.SPLIT_SRC:
+            if target in splitConfig.SPLIT_SRC:
                 ninjaFile.build(
                     outputs=f"{output}.fix",
                     rule="postbuild",
@@ -506,7 +815,7 @@ def ninja_build(split_entries, game_version: str, objdiff_mode: bool, skip_check
             checksumBuildRequirements.append(output)
     
     if objdiff_mode:
-        ninjaDiffFile.build(outputs=f"{EXPECTED_DIR}/{game_version}/objdiff.ok", rule="objdiff-config", inputs=f"{OBJDIFF_DIR}/config-retail.yaml",
+        ninjaDiffFile.build(outputs=str(EXPECTED_DIR / game_version / "objdiff.ok"), rule="objdiff-config", inputs=str(OBJDIFF_DIR / "config-retail.yaml"),
         variables={ "version": game_version }, implicit=objdiffConfigRequirements)
     
     if skip_checksum != True:
@@ -543,7 +852,7 @@ def clean_working_files(clean_work_files: bool, clean_target_files: bool):
         shutil.rmtree(LINKER_DIR, ignore_errors=True)
         
     if clean_target_files:
-        shutil.rmtree(EXPECTED_DIR, ignore_errors=True)
+        shutil.rmtree(str(EXPECTED_DIR), ignore_errors=True)
 
 def extract_files(version: str):
     print(f"Extracting files for version {version}")
@@ -624,7 +933,6 @@ def main():
     threads               = args.jobs
     gameVersionSel        = None
     yamlsPaths            = []
-    yamlMaps              = []
     splitsYamlInfo        = []
     
     for rel in RELEASES:
@@ -645,21 +953,14 @@ def main():
         yamlsPaths.extend(YAML_EXECUTABLE)
         yamlsPaths.extend(YAML_ENGINE)
         yamlsPaths.extend(YAML_SCREENS)
-        yamlMaps.extend(YAML_MAPS_0)
-        yamlMaps.extend(YAML_MAPS_1)
-        yamlMaps.extend(YAML_MAPS_2)
-        yamlMaps.extend(YAML_MAPS_3)
-        yamlMaps.extend(YAML_MAPS_4)
-        yamlMaps.extend(YAML_MAPS_5)
-        yamlMaps.extend(YAML_MAPS_6)
-        yamlMaps.extend(YAML_MAPS_7)
         if gameVersionSel == "EUR":
             yamlsPaths.extend(YAML_ITEMS)
-            for yamlMap in yamlMaps:
-                for x in range(1,4):
-                    yamlsPaths.extend([f"{yamlMap[:-7]}{x}{yamlMap[-6:]}"])
-        else:
-            yamlsPaths.extend(yamlMaps)
+            for maps in YAML_MAPS:
+                for yamls_lang_maps in maps:
+                    yamlsPaths.extend(yamls_lang_maps)
+        else:            
+            for maps in YAML_MAPS:
+                yamlsPaths.extend(maps[0])
     else:
         for bins in args.setup:
             lowerBinName = bins.lower()
@@ -674,7 +975,7 @@ def main():
                     yamlsPaths.extend([YAML_SCREENS[1]])
                 case "opt":
                     yamlsPaths.extend([YAML_SCREENS[2]])
-                case "cre":
+                case "cre" | "stf":
                     yamlsPaths.extend([YAML_SCREENS[3]])
                 case "sav":
                     yamlsPaths.extend([YAML_SCREENS[4]])
@@ -685,27 +986,39 @@ def main():
                         yamlsPaths.extend(YAML_ITEMS)
                     else:
                         print("ITEM overlays are only available for the European release.")
-                case "map":
-                    yamlMaps.extend(YAML_MAPS_0)
-                    yamlMaps.extend(YAML_MAPS_1)
-                    yamlMaps.extend(YAML_MAPS_2)
-                    yamlMaps.extend(YAML_MAPS_3)
-                    yamlMaps.extend(YAML_MAPS_4)
-                    yamlMaps.extend(YAML_MAPS_5)
-                    yamlMaps.extend(YAML_MAPS_6)
-                    yamlMaps.extend(YAML_MAPS_7)
+                case "map" | "mxx":
+                    
                     if gameVersionSel == "EUR":
-                        for yamlMap in yamlMaps:
-                            for x in range(1,4):
-                                yamlsPaths.extend([f"{yamlMap[:-7]}{x}{yamlMap[-6:]}"])
+                        yamlsPaths.extend(YAML_ITEMS)
+                        for maps in YAML_MAPS:
+                            for yamls_lang_maps in maps:
+                                yamlsPaths.extend(yamls_lang_maps)
                     else:
-                        yamlsPaths.extend(yamlMaps)
+                        for maps in YAML_MAPS:
+                            yamlsPaths.extend(maps[0])
+                    
                 case _:
                     try:
                         if re.match(r"m\d\d", lowerBinName):
-                            yamlsPaths.extend([globals()[f"YAML_MAPS_{int(lowerBinName[1])}"][int(lowerBinName[2])]])
+                            
+                            mapSecIdx = int(lowerBinName[1])
+                            mapIdx = int(lowerBinName[2])
+                            if gameVersionSel == "EUR":
+                                for maps in YAML_MAPS[mapSecIdx]:
+                                    yamlsPaths.append(maps[mapIdx])
+                            else:
+                                yamlsPaths.append(YAML_MAPS[mapSecIdx][0][mapIdx])
+                            
                         elif re.match(r"m\dx", lowerBinName):
-                            yamlsPaths.extend(globals()[f"YAML_MAPS_{int(lowerBinName[1])}"])
+                            
+                            mapIdx = int(lowerBinName[1])
+                            
+                            if gameVersionSel == "EUR":
+                                for maps in YAML_MAPS[mapIdx]:
+                                    yamlsPaths.extend(maps)
+                            else:
+                                yamlsPaths.extend(YAML_MAPS[mapIdx][0])
+                            
                         else:
                             print("No recognizable overlay has been assigned.")
                             sys.exit(1)
@@ -718,17 +1031,17 @@ def main():
     
     splat_args = []
     
-    for yamlInfo in yamlsPaths:
-       splat_args.append([f"{CONFIG_DIR}/{gameVersionSel}/{yamlInfo}", objdiffConfigOption])
-    
+    # Generate splits.
+    for yaml in yamlsPaths:
+        splat_args.append([str(Path(CONFIG_DIR, gameVersionSel, yaml)), objdiffConfigOption])
     
     with con_fut.ThreadPoolExecutor(max_workers=threads) as tasks:
         tasks.map(splat_generate, splat_args)
     
-    # Gets splits data.
-    for yamlInfo in yamlsPaths:
-        path = f"{CONFIG_DIR}/{gameVersionSel}/{yamlInfo}"
-        splitInfo = split_info.load([Path(path)])
+    # Get YAML data.
+    for yaml in yamlsPaths:
+        configPath = Path(CONFIG_DIR, gameVersionSel, yaml)
+        splitInfo = split_info.load([configPath])
         
         splitsEntries = []
         for segments in split.initialize_segments(splitInfo["segments"]):
@@ -739,7 +1052,8 @@ def main():
         splitInfo["options"]["src_path"],
         splitInfo["options"]["ld_script_path"],
         splitInfo["options"]["undefined_funcs_auto_path"],
-        splitInfo["options"]["undefined_syms_auto_path"]))
+        splitInfo["options"]["undefined_syms_auto_path"],
+        str(configPath)))
     
     ninja_build(splitsYamlInfo, gameVersionSel, objdiffConfigOption, skipChecksumOption, nonMatchingOption)
     

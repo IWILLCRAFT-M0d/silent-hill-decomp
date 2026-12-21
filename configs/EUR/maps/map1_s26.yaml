@@ -1,7 +1,7 @@
 name: The MAP1_S26 map overlay French (MAP1_S26)
 sha1: 71a35d64098b7a215d71eda4133d80905f606e41
 options:
-  basename: MAP1_S26.bin
+  basename: MAP1_S26.BIN
   target_path: assets/EUR/VIN3/MAP1_S26.BIN
   base_path: ../../..
   platform: psx

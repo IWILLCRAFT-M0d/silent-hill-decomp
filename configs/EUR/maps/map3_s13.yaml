@@ -1,7 +1,7 @@
 name: The MAP3_S13 map overlay German (MAP3_S13)
 sha1: d4e14f0c2a58f8fd9f9f3344641c626e4da1d308
 options:
-  basename: MAP3_S13.bin
+  basename: MAP3_S13.BIN
   target_path: assets/EUR/VIN2/MAP3_S13.BIN
   base_path: ../../..
   platform: psx

@@ -1,7 +1,7 @@
 name: The MAP3_S36 map overlay Spanish (MAP3_S36)
 sha1: f69a84476fde96e4862a77924d73b9b83561a76a
 options:
-  basename: MAP3_S36.bin
+  basename: MAP3_S36.BIN
   target_path: assets/EUR/VIN4/MAP3_S36.BIN
   base_path: ../../..
   platform: psx

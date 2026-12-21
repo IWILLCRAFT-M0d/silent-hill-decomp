@@ -1,7 +1,7 @@
 name: The MAP2_S32 map overlay Spanish (MAP2_S32)
 sha1: afa0f4166e3f5a8adf122ec97ea45ecc8bb5bf1a
 options:
-  basename: MAP2_S32.bin
+  basename: MAP2_S32.BIN
   target_path: assets/EUR/VIN4/MAP2_S32.BIN
   base_path: ../../..
   platform: psx

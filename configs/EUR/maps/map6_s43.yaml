@@ -1,7 +1,7 @@
 name: The MAP6_S43 map overlay Italian (MAP6_S43)
 sha1: 6ff8a2192347c80acf569856a62c995f98c797be
 options:
-  basename: MAP6_S43.bin
+  basename: MAP6_S43.BIN
   target_path: assets/EUR/VIN5/MAP6_S43.BIN
   base_path: ../../..
   platform: psx

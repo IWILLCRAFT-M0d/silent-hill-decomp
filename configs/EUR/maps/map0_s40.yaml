@@ -1,7 +1,7 @@
 name: The MAP0_S40 map overlay Italian (MAP0_S40)
 sha1: b39ce2b04c80fa668c5ee253925de7b767a08829
 options:
-  basename: MAP0_S40.bin
+  basename: MAP0_S40.BIN
   target_path: assets/EUR/VIN5/MAP0_S40.BIN
   base_path: ../../..
   platform: psx

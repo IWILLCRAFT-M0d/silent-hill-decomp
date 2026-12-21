@@ -1,7 +1,7 @@
 name: The MAP6_S24 map overlay French (MAP6_S24)
 sha1: aebd425370d5ad33563ce7169b6e5483ad75a1e5
 options:
-  basename: MAP6_S24.bin
+  basename: MAP6_S24.BIN
   target_path: assets/EUR/VIN3/MAP6_S24.BIN
   base_path: ../../..
   platform: psx

@@ -1,7 +1,7 @@
 name: The MAP5_S41 map overlay Italian (MAP5_S41)
 sha1: cdac96a9342001e685ed9f15b6ccf05ca0e3950c
 options:
-  basename: MAP5_S41.bin
+  basename: MAP5_S41.BIN
   target_path: assets/EUR/VIN5/MAP5_S41.BIN
   base_path: ../../..
   platform: psx

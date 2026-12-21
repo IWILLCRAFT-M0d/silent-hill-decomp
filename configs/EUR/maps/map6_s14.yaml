@@ -1,7 +1,7 @@
 name: The MAP6_S14 map overlay German (MAP6_S14)
 sha1: 18f2e03837449155b5e12ef789225f097c4d1f7a
 options:
-  basename: MAP6_S14.bin
+  basename: MAP6_S14.BIN
   target_path: assets/EUR/VIN2/MAP6_S14.BIN
   base_path: ../../..
   platform: psx

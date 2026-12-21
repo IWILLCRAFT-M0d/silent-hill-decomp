@@ -1,7 +1,7 @@
 name: The MAP2_S41 map overlay Italian (MAP2_S41)
 sha1: 18300c278daf03884f0101810218d18b2437ef85
 options:
-  basename: MAP2_S41.bin
+  basename: MAP2_S41.BIN
   target_path: assets/EUR/VIN5/MAP2_S41.BIN
   base_path: ../../..
   platform: psx

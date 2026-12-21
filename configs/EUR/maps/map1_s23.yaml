@@ -1,7 +1,7 @@
 name: The MAP1_S23 map overlay French (MAP1_S23)
 sha1: b9c2b2e38655996c689a95dc4b2e9a55fe073dd6
 options:
-  basename: MAP1_S23.bin
+  basename: MAP1_S23.BIN
   target_path: assets/EUR/VIN3/MAP1_S23.BIN
   base_path: ../../..
   platform: psx

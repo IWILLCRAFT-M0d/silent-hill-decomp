@@ -1,7 +1,7 @@
 name: The MAP3_S25 map overlay French (MAP3_S25)
 sha1: b28f9c05daca25856bc696092d3558258b4300ef
 options:
-  basename: MAP3_S25.bin
+  basename: MAP3_S25.BIN
   target_path: assets/EUR/VIN3/MAP3_S25.BIN
   base_path: ../../..
   platform: psx

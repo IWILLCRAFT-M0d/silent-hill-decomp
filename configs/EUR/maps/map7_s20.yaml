@@ -1,7 +1,7 @@
 name: The MAP7_S20 map overlay French (MAP7_S20)
 sha1: b16567e110f89b22dfe07add9b851a0bb1e6307b
 options:
-  basename: MAP7_S20.bin
+  basename: MAP7_S20.BIN
   target_path: assets/EUR/VIN3/MAP7_S20.BIN
   base_path: ../../..
   platform: psx

@@ -1,7 +1,7 @@
 name: The MAP1_S12 map overlay German (MAP1_S12)
 sha1: 13bf87a24a7901f789198cc9d723e95550681411
 options:
-  basename: MAP1_S12.bin
+  basename: MAP1_S12.BIN
   target_path: assets/EUR/VIN2/MAP1_S12.BIN
   base_path: ../../..
   platform: psx

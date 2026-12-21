@@ -1,7 +1,7 @@
 name: The MAP4_S30 map overlay Spanish (MAP4_S30)
 sha1: a672646b7496827833d144b61e56fb56deb928e9
 options:
-  basename: MAP4_S30.bin
+  basename: MAP4_S30.BIN
   target_path: assets/EUR/VIN4/MAP4_S30.BIN
   base_path: ../../..
   platform: psx

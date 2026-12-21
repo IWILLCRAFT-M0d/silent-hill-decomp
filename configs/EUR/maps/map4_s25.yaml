@@ -1,7 +1,7 @@
 name: The MAP4_S25 map overlay French (MAP4_S25)
 sha1: 98ab216292669b2c28c1445c32d65458b56ea830
 options:
-  basename: MAP4_S25.bin
+  basename: MAP4_S25.BIN
   target_path: assets/EUR/VIN3/MAP4_S25.BIN
   base_path: ../../..
   platform: psx
