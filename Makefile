@@ -10,6 +10,7 @@ BUILD_ITEMS    ?= 1
 CHECKSUM       ?= 1
 NON_MATCHING   ?= 0
 SKIP_ASM       ?= 0
+USE_WIN_GCC    ?= 0
 # Compiler warning flags, default `-w` disables warnings.
 WARN_FLAGS     ?= -w
 
@@ -115,9 +116,15 @@ LD      := $(CROSS)-ld
 OBJCOPY := $(CROSS)-objcopy
 OBJDUMP := $(CROSS)-objdump
 CPP     := $(CROSS)-cpp
+OBJDIFF := $(OBJDIFF_DIR)/objdiff
+
+ifeq ($(USE_WIN_GCC),1)
+CC      := TMPDIR="/tmp/" $(TOOLS_DIR)/wibo $(TOOLS_DIR)/win-build/gcc-psx/cc1psx.exe
+CC272   := TMPDIR="/tmp/" $(TOOLS_DIR)/wibo $(TOOLS_DIR)/win-build/gcc-2.7.2-win/cc1psx.exe
+else
 CC      := $(TOOLS_DIR)/gcc-2.8.1-psx/cc1
 CC272   := $(TOOLS_DIR)/gcc-2.7.2-cdk/cc1
-OBJDIFF := $(OBJDIFF_DIR)/objdiff
+endif
 
 PYTHON          := python3
 SPLAT           := $(PYTHON) -m splat split

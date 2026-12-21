@@ -400,24 +400,31 @@ SRC_DIR       = "src"
 PERMUTER_DIR  = "permuter"
 WIN_TOOLS_DIR = TOOLS_DIR / "win-build"
 
+
+WIN_CC    = str( WIN_TOOLS_DIR / "gcc-psx" / "cc1psx.exe")
+WIN_CC272 = str( WIN_TOOLS_DIR / "gcc-2.7.2-win" / "cc1psx.exe")
+
+LIN_CC    = str(TOOLS_DIR / "gcc-2.8.1-psx" / "cc1")
+LIN_CC272 = str(TOOLS_DIR / "gcc-2.7.2-cdk" / "cc1")
+
 # Tools and sub-directories
 
 if sys.platform in ["linux", 'linux2']:
     PYTHON = "python3"
     CROSS  = "mips-linux-gnu"
+    CC     = LIN_CC
+    CC272  = LIN_CC272
     CPP    = f"{CROSS}-cpp"
-    CC     = str(TOOLS_DIR / "gcc-2.8.1-psx" / "cc1")
-    CC272  = str(TOOLS_DIR / "gcc-2.7.2-cdk" / "cc1")
     ICONV  = f"{PYTHON} {str(TOOLS_DIR / "iconv_sjis_wrapper.py")}"
 elif sys.platform == "win32":
     PYTHON = "python"
     CROSS  = str( WIN_TOOLS_DIR / "binutils" / "mips-linux-gnu")
     CPP    = str( WIN_TOOLS_DIR / "gcc-win" / "bin" / "gcc.exe")
-    CC     = str( WIN_TOOLS_DIR / "gcc-psx" / "cc1psx.exe")
-    CC272  = str( WIN_TOOLS_DIR / "gcc-2.7.2-win" / "cc1psx.exe")
+    CC     = WIN_CC
+    CC272  = WIN_CC272
     ICONV  = str( WIN_TOOLS_DIR / "iconv" / "iconv.bat")
 
-    
+
 GAMEFILE_SILENT = f"SILENT{GAMEFILE_EXTENSION}"
 GAMEFILE_HILL = f"HILL{GAMEFILE_EXTENSION}"
 
@@ -913,11 +920,18 @@ def main():
         help="Skip checksum",
         action="store_true"
     )
+    if sys.platform in ["linux", 'linux2']:
+        parser.add_argument(
+            "-win", "--windows_compiler",
+            help="Use Windows compiler in Linux",
+            action="store_true"
+        )
     parser.add_argument(
         "-nm", "--non_matching",
         help="Compile functions labeled as Non Matching",
         action="store_true"
     )
+    
     #parser.add_argument(
     #    "-s", "--shiftable",
     #    help="Compile build as shiftable (NOT IMPLEMENTED nor expect it soon :p)",
@@ -953,6 +967,14 @@ def main():
     if args.iso_extract:
         extract_files(gameVersionSel)
         return
+    
+    if sys.platform in ["linux", "linux2"]:
+        if args.windows_compiler:
+            global CC272
+            global CC
+            
+            CC    = f"TMPDIR={"/tmp/"} {str(Path(TOOLS_DIR, "wibo"))} {WIN_CC}"
+            CC272 = f"TMPDIR={"/tmp/"} {str(Path(TOOLS_DIR, "wibo"))} {WIN_CC272}"
     
     if args.setup == None: #or shiftableEnabled == True:
         yamlsPaths.extend(YAML_EXECUTABLE)
