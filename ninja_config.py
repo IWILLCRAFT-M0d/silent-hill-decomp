@@ -413,9 +413,9 @@ elif sys.platform == "win32":
     PYTHON = "python"
     CROSS  = str( WIN_TOOLS_DIR / "binutils" / "mips-linux-gnu")
     CPP    = str( WIN_TOOLS_DIR / "gcc-win" / "bin" / "gcc.exe")
-    CC     = str(TOOLS_DIR / "gcc-psx" / "cc1psx.exe")
-    CC272  = str(TOOLS_DIR / "gcc-2.7.2-win" / "cc1psx.exe")
-    ICONV  = str(WIN_TOOLS_DIR / "iconv" / "iconv.bat")
+    CC     = str( WIN_TOOLS_DIR / "gcc-psx" / "cc1psx.exe")
+    CC272  = str( WIN_TOOLS_DIR / "gcc-2.7.2-win" / "cc1psx.exe")
+    ICONV  = str( WIN_TOOLS_DIR / "iconv" / "iconv.bat")
 
     
 GAMEFILE_SILENT = f"SILENT{GAMEFILE_EXTENSION}"
@@ -478,10 +478,11 @@ def ninja_setup_list_add_source(target_path: str, source_path: str, ninjaFile, o
     isScreen  = True if src_path.is_relative_to(Path(SRC_DIR, "screens"))             else False
     langsStr  = ["ENG", "GER", "FRN", "SPN", "ITL"]
     
-    if isMap and game_version == "EUR":
+    if isMap:
         map      = (re.search(r"map\d_s\d\d", source_path)[0]).upper()
         mapFlag  = f"-D{map}"
-        langFlag = f"-DLANG_{langsStr[lang_id]}"
+        if game_version == "EUR":
+            langFlag = f"-DLANG_{langsStr[lang_id]}"
     
     if objdiff_file != None:
         skipAsm = True
@@ -857,13 +858,17 @@ def clean_working_files(clean_work_files: bool, clean_target_files: bool):
 def extract_files(version: str):
     print(f"Extracting files for version {version}")
     
-    targetAssets = f"{ASSETS_DIR}/{version}"
-    targetRom    = f"{ROM_DIR}/{version}"
+    targetAssetsPath = Path(ASSETS_DIR, version)
+    targetRomPath    = Path(ROM_DIR, version)
+    
+    targetAssets = str(targetAssetsPath)
+    targetRom    = str(targetRomPath)
     
     shutil.rmtree(targetAssets, ignore_errors=True)
     shutil.rmtree(targetRom, ignore_errors=True)
     
-    dumpsxisoFlags = f"-x {ROM_DIR}/{version} -s {ROM_DIR}/{version}/layout.xml {IMAGE_DIR}/{RELEASES[version]["SER"]}.bin"
+    
+    dumpsxisoFlags = f"-x {targetRom} -s {str(targetRomPath / "layout.xml")} {str(Path(IMAGE_DIR, f"{RELEASES[version]["SER"]}.bin"))}"
 
     os.system(f"{DUMPSXISO} {dumpsxisoFlags}")
     subprocess.call([PYTHON, str(TOOLS_DIR / "silentassets" / "extract.py"),

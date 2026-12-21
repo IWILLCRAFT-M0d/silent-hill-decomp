@@ -86,7 +86,7 @@ def main():
         if m:
             bss_start, first = m.group(1), True
         m = BSS_LINE.match(line)
-        if not m or m.group(2) not in args.objects:
+        if not m:
             out.append(line)
             first = first and not m
             continue
