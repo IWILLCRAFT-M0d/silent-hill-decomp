@@ -34,6 +34,7 @@ bool g_Inventory_IsScrolling;
 s32 g_Inventory_GameDifficulty;
 s32 g_Inventory_SelectionBordersDraw;
 s32 g_Inventory_PrevSelectionId;
+s8 D_800C39A0;
 
 /** Something to do with inventory items. */
 static const s8 D_80025EB0[] = {

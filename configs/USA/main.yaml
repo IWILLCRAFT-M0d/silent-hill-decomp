@@ -75,8 +75,9 @@ segments:
       - [0xD50, o, libgpu/sys, .rdata]
 
       # .text section
-      - [0xF70, c, main] # Main function.
-      - [0x12D0, c, file_info] # File entry functions.
+      - [auto,   c, file_info] # File entry functions.
+      - [0xF70,  c, main] # Main function.
+      - [0x12D0, c, fs_info] # File entry functions.
       - [0x1658, c, fs_queue] # fs queue functions.
       - [0x2470, c, fs_mem] # fs heap allocator.
       - [0x2778, c, memcpy] # Custom memcpy implementation.

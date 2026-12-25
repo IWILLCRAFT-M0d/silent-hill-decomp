@@ -9,6 +9,7 @@
 #include "main/fs_queue.h"
 
 s8* D_800C15B0;
+s8 D_800C15B4;
 
 void Bone_ExtraRotationSet(GsCOORDINATE2* coord, q3_12 rotZ, q3_12 rotX, q19_12 rotY) // 0x80044F14
 {

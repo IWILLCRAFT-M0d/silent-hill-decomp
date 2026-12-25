@@ -1,0 +1,441 @@
+settings:
+  subalign: 4
+  linker_symbols_style: splat
+  hardcoded_gp_value: 0x80022BB0
+  alloc_sections: [".rodata", ".text", ".data", ".sdata", ".sbss", ".scommon", ".bss", "COMMON"]
+  noload_sections: null
+  wildcard_sections: False
+  sections_subgroups: { .rodata: [.rdata] }
+
+# TODO: Set vram address
+vram_classes:
+  - { name: executable, fixed_vram: 0x80010000 }
+  - { name: engine, fixed_vram: 0x80024B60 }
+  - { name: screens, fixed_vram: 0x801E2600 }
+  - { name: maps, fixed_vram: 0x800C9578 } # Used by the boot screen (B_KONAMI.BIN)
+  - { name: antichip, fixed_vram: 0x80000000 }
+
+segments:
+  - name: header
+    section_end_align: 0x4
+    files:
+      - { path: build/USA/asm/USA/main/header.s.o }
+  - name: main
+    vram_class: executable
+    section_end_align: 0x4
+    files:
+      - { path: build/USA/src/main/file_info.c.o }
+      - { kind: pad, pad_amount: 0x4, section: .sdata }
+      - { path: build/USA/src/main/main.c.o }
+      - { kind: pad, pad_amount: 0x8, section: .sdata }
+      - { path: build/USA/src/main/fs_info.c.o }
+      - { path: build/USA/src/main/fs_queue.c.o }
+      - { path: build/USA/src/main/fs_mem.c.o }
+      - { path: build/USA/src/main/memcpy.c.o }
+      - { path: build/USA/src/main/rng.c.o }
+      - { path: build/USA/src/main/memmove32.c.o }
+      - { path: lib/libapi/a36.o }
+      - { path: lib/libapi/a37.o }
+      - { path: lib/libapi/a50.o }
+      - { path: lib/libapi/a52.o }
+      - { path: lib/libapi/a54.o }
+      - { path: lib/libapi/a08.o }
+      - { path: lib/libapi/a12.o }
+      - { path: lib/libc/c21.o }
+      - { path: lib/libc/c23.o }
+      - { path: lib/libc/c40.o }
+      - { path: lib/libc/c43.o }
+      - { path: lib/libspu/s_i.o }
+      - { path: lib/libspu/s_ini.o }
+      - { path: lib/libspu/spu.o }
+      - { kind: pad, pad_amount: 0x4, section: .bss }
+      - { path: lib/libapi/a07.o }
+      - { path: lib/libc/c63.o }
+      - { path: lib/libspu/s_dcb.o }
+      - { path: lib/libspu/s_rmp0.o }
+      - { path: lib/libspu/s_m.o }
+      - { path: build/USA/src/main/libsn/snmain.s.o }
+      - { path: lib/libapi/c57.o }
+      - { path: lib/libetc/vsync.o }
+      - { path: lib/libapi/a91.o }
+      - { path: lib/libapi/l10.o }
+      - { path: lib/libc/a63.o }
+      - { path: lib/libetc/intr.o }
+      - { path: lib/libapi/c114.o }
+      - { path: lib/libapi/a23.o }
+      - { path: lib/libapi/a24.o }
+      - { path: lib/libapi/a25.o }
+      - { path: lib/libc/c19.o }
+      - { path: lib/libetc/intr_vb.o }
+      - { path: lib/libetc/intr_dma.o }
+      - { path: lib/libetc/vmode.o }
+      - { path: lib/libcd/event.o }
+      - { path: lib/libcd/sys.o }
+      - { path: lib/libcd/bios.o }
+      - { path: lib/libcd/cdread.o }
+      - { kind: pad, pad_amount: 0x4, section: .bss }
+      - { path: lib/libgpu/tmd.o }
+      - { path: lib/libgpu/sys.o }
+      - { path: lib/libapi/c73.o }
+  
+  
+  - name: option
+    vram_class: screens
+    section_end_align: 0x4
+    files:
+      - { kind: pad, pad_amount: 0x8, section: .rodata }
+      - { path: build/USA/src/screens/option/options.c.o }
+  - name: option_garbage
+    section_end_align: 0x4
+    files:
+      - { path: build/USA/asm/USA/screens/option/footer_data.bin.o }
+  
+  
+  - name: stf_roll
+    vram_class: screens
+    section_end_align: 0x4
+    files:
+      - { kind: pad, pad_amount: 0x8, section: .rodata }
+      - { path: build/USA/src/screens/stf_roll/credits.c.o }
+  - name: stf_roll_garbage
+    section_end_align: 0x4
+    files:
+      - { path: build/USA/asm/USA/screens/stf_roll/footer_data.bin.o }
+  
+  
+  - name: saveload
+    vram_class: screens
+    section_end_align: 0x4
+    files:
+      - { path: build/USA/src/screens/saveload/saveload.c.o }
+  - name: saveload_garbage
+    section_end_align: 0x4
+    files:
+      - { path: build/USA/asm/USA/screens/saveload/footer_data.bin.o }
+  
+  
+  - name: stream
+    vram_class: screens
+    section_end_align: 0x4
+    files:
+      - { kind: pad, pad_amount: 0x4, section: .rodata }
+      - { path: build/USA/src/screens/stream/stream.c.o }
+      - { kind: pad, pad_amount: 0x4, section: .bss }
+      - { path: lib/libds/dscb.o }
+      - { path: lib/libpress/libpress.o }
+      - { path: lib/libpress/vlc.o }
+      - { path: lib/libpress/table.o }
+      - { kind: pad, pad_amount: 0x4, section: .data }
+  - name: stream_garbage
+    section_end_align: 0x4
+    files:
+      - { path: build/USA/asm/USA/screens/stream/footer_data.bin.o }
+  
+  
+  - name: bodyprog
+    vram_class: engine
+    section_end_align: 0x4
+    files:
+      - { path: build/USA/asm/USA/bodyprog/data/1084.rodata.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/3EB8.rodata.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/402C.rodata.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/676C.rodata.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/6D4.rodata.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/9F770.bss.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/1200.rodata.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/3EC8.rodata.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/5CE4.rodata.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/694.rodata.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/981A0.bss.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/player_control_2.bss.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/1328.rodata.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/3FDC.rodata.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/6754.rodata.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/6A6C.rodata.s.o }
+      - { path: build/USA/asm/USA/bodyprog/data/9BF.rodata.s.o }
+      - { path: build/USA/src/bodyprog/bodyprog.c.o }
+      - { path: build/USA/src/bodyprog/screen/data.c.o }
+      - { path: build/USA/src/bodyprog/game.c.o }
+      - { path: build/USA/src/bodyprog/sys/chara_file_infos.c.o }
+      - { path: build/USA/src/bodyprog/sys/map_info.c.o }
+      - { path: build/USA/src/bodyprog/events/data.c.o }
+      - { path: build/USA/src/bodyprog/sound/sd_dat.c.o }
+      - { path: build/USA/src/bodyprog/player/weapon_anim_data.c.o }
+      - { path: build/USA/src/bodyprog/sys/memcard.c.o }
+      - { path: build/USA/src/bodyprog/screen/background.c.o }
+      - { path: build/USA/src/bodyprog/text/text_debug_draw.c.o }
+      - { path: build/USA/src/bodyprog/screen/draw.c.o }
+      - { path: build/USA/src/bodyprog/screen/fade.c.o }
+      - { path: build/USA/src/bodyprog/screen/cutscene_border.c.o }
+      - { path: build/USA/src/bodyprog/screen/vsync.c.o }
+      - { path: build/USA/src/bodyprog/sys/fs_screens.c.o }
+      - { path: build/USA/src/bodyprog/sys/game_main.c.o }
+      - { path: build/USA/src/bodyprog/sys/settings_reset.c.o }
+      - { path: build/USA/src/bodyprog/sys/memcard_2.c.o }
+      - { path: build/USA/src/bodyprog/sys/warm_boot.c.o }
+      - { path: build/USA/src/bodyprog/sys/joy.c.o }
+      - { path: build/USA/src/bodyprog/game_boot/npc_anims_clear.c.o }
+      - { path: build/USA/src/bodyprog/game_boot/game_boot.c.o }
+      - { path: build/USA/src/bodyprog/game_boot/chara_anim.c.o }
+      - { path: build/USA/src/bodyprog/sound/song_control.c.o }
+      - { path: build/USA/src/bodyprog/game_boot/load_screen.c.o }
+      - { path: build/USA/src/bodyprog/events/bgm_update.c.o }
+      - { path: build/USA/src/bodyprog/text/bodyprog_8003652C.c.o }
+      - { path: build/USA/src/bodyprog/text/map_msg.c.o }
+      - { path: build/USA/src/bodyprog/text/bodyprog_8004B45C.c.o }
+      - { path: build/USA/src/bodyprog/events/radio.c.o }
+      - { path: build/USA/src/bodyprog/events/player_pos_update.c.o }
+      - { path: build/USA/src/bodyprog/events/events_main.c.o }
+      - { path: build/USA/src/bodyprog/events/npc_main.c.o }
+      - { path: build/USA/src/bodyprog/events/game_sys_states.c.o }
+      - { path: build/USA/src/bodyprog/events/title.c.o }
+      - { path: build/USA/src/bodyprog/world/draw.c.o }
+      - { path: build/USA/src/bodyprog/gfx/brightness_menu_lines.c.o }
+      - { path: build/USA/src/bodyprog/world/effects.c.o }
+      - { path: build/USA/src/bodyprog/world/collision_trigger.c.o }
+      - { path: build/USA/src/bodyprog/view/vc_util.c.o }
+      - { path: build/USA/src/bodyprog/world/light_overlap.c.o }
+      - { path: build/USA/src/bodyprog/world/map.c.o }
+      - { path: build/USA/src/bodyprog/chara/anim.c.o }
+      - { path: build/USA/src/bodyprog/chara/bone.c.o }
+      - { path: build/USA/src/bodyprog/sound/sd_call.c.o }
+      - { path: build/USA/src/bodyprog/view/vw_main.c.o }
+      - { path: build/USA/src/bodyprog/view/vw_calc.c.o }
+      - { path: build/USA/src/bodyprog/text/text_draw.c.o }
+      - { path: build/USA/src/bodyprog/items/camera.c.o }
+      - { path: build/USA/src/bodyprog/items/utils.c.o }
+      - { path: build/USA/src/bodyprog/items/item_screens_2.c.o }
+      - { path: build/USA/src/bodyprog/items/item_screens_3.c.o }
+      - { path: build/USA/src/bodyprog/items/weapon_data.c.o }
+      - { path: build/USA/src/bodyprog/gfx/bodyprog_80055028.c.o }
+      - { path: build/USA/src/bodyprog/gfx/materials.c.o }
+      - { path: build/USA/src/bodyprog/gfx/bodyprog_80056D8C.c.o }
+      - { path: build/USA/src/bodyprog/gfx/texture_utils.c.o }
+      - { path: build/USA/src/bodyprog/gfx/billboard.c.o }
+      - { path: build/USA/src/bodyprog/bodyprog_math_8005BF38.c.o }
+      - { path: build/USA/src/bodyprog/chara/utils.c.o }
+      - { path: build/USA/src/bodyprog/sound/sfx.c.o }
+      - { path: build/USA/src/bodyprog/gfx/env_effects.c.o }
+      - { path: build/USA/src/bodyprog/gfx/bodyprog_800652F4.c.o }
+      - { path: build/USA/src/bodyprog/paper_map/paper_map_image.c.o }
+      - { path: build/USA/src/bodyprog/paper_map/paper_map.c.o }
+      - { path: build/USA/src/bodyprog/collision/collision.c.o }
+      - { path: build/USA/src/bodyprog/collision/ray.c.o }
+      - { path: build/USA/src/bodyprog/collision/trigger.c.o }
+      - { path: build/USA/src/bodyprog/collision/los.c.o }
+      - { path: build/USA/src/bodyprog/collision/chara.c.o }
+      - { path: build/USA/src/bodyprog/player/player_control.c.o }
+      - { path: build/USA/src/bodyprog/view/vc_main.c.o }
+      - { path: build/USA/src/bodyprog/events/events_util.c.o }
+      - { path: build/USA/src/bodyprog/events/bgm_utils.c.o }
+      - { path: build/USA/src/bodyprog/events/events_2d_draw_utils.c.o }
+      - { path: build/USA/src/bodyprog/chara/spawn.c.o }
+      - { path: build/USA/src/bodyprog/vibration.c.o }
+      - { path: build/USA/src/bodyprog/chara/combat.c.o }
+      - { path: build/USA/src/bodyprog/chara/dms.c.o }
+      - { path: build/USA/src/bodyprog/gfx/lens_flare.c.o }
+      - { path: build/USA/src/bodyprog/sys/demo.c.o }
+      - { path: build/USA/src/bodyprog/items/ranking.c.o }
+      - { path: build/USA/src/bodyprog/items/credits_init.c.o }
+      - { path: lib/libapi/a09.o }
+      - { path: lib/libapi/a11.o }
+      - { path: lib/libapi/a39.o }
+      - { path: lib/libapi/a51.o }
+      - { path: lib/libapi/a53.o }
+      - { path: lib/libapi/a65.o }
+      - { path: lib/libapi/a67.o }
+      - { path: lib/libapi/a68.o }
+      - { path: lib/libapi/a69.o }
+      - { path: lib/libapi/a81.o }
+      - { path: lib/libapi/first.o }
+      - { path: lib/libapi/a66.o }
+      - { path: lib/libc/a56.o }
+      - { path: lib/libc/c24.o }
+      - { path: lib/libc/c25.o }
+      - { path: lib/libc/c26.o }
+      - { path: lib/libc/c27.o }
+      - { path: lib/libc/c37.o }
+      - { path: lib/libc/memcmp.o }
+      - { path: lib/libcard/c171.o }
+      - { path: lib/libcard/c172.o }
+      - { path: lib/libcard/a78.o }
+      - { path: lib/libcard/a80.o }
+      - { path: lib/libcard/card.o }
+      - { path: lib/libcard/init.o }
+      - { path: lib/libapi/pad.o }
+      - { path: lib/libapi/a18.o }
+      - { path: lib/libapi/a19.o }
+      - { path: lib/libapi/a20.o }
+      - { path: lib/libapi/a21.o }
+      - { path: lib/libapi/l02.o }
+      - { path: lib/libapi/l03.o }
+      - { path: lib/libapi/patch.o }
+      - { path: lib/libapi/c68.o }
+      - { path: lib/libapi/chclrpad.o }
+      - { path: lib/libcard/a74.o }
+      - { path: lib/libcard/a75.o }
+      - { path: lib/libcard/a76.o }
+      - { path: lib/libcard/patch.o }
+      - { path: lib/libcard/end.o }
+      - { path: lib/libcd/cdrom.o }
+      - { path: lib/libcd/iso9660.o }
+      - { path: lib/libcd/cdread2.o }
+      - { path: lib/libcd/c_002.o }
+      - { path: lib/libcd/c_003.o }
+      - { path: lib/libcd/c_004.o }
+      - { path: lib/libcd/c_005.o }
+      - { path: lib/libcd/c_007.o }
+      - { path: lib/libcd/c_008.o }
+      - { path: lib/libcd/c_009.o }
+      - { path: lib/libcd/c_010.o }
+      - { path: lib/libcd/c_011.o }
+      - { path: lib/libgpu/ext.o }
+      - { path: lib/libgpu/p00.o }
+      - { path: lib/libgpu/p01.o }
+      - { path: lib/libgpu/p06.o }
+      - { path: lib/libgpu/p09.o }
+      - { path: lib/libgpu/p14.o }
+      - { path: lib/libgpu/p16.o }
+      - { path: lib/libgpu/p17.o }
+      - { path: lib/libgpu/p18.o }
+      - { path: lib/libgpu/p26.o }
+      - { path: lib/libgpu/p33.o }
+      - { path: lib/libgpu/p34.o }
+      - { path: lib/libgs/2d_sp1.o }
+      - { path: lib/libgs/gs_001.o }
+      - { path: lib/libgs/gs_002.o }
+      - { path: lib/libgs/gs_003.o }
+      - { path: lib/libgs/gs_007.o }
+      - { path: lib/libapi/counter.o }
+      - { path: lib/libgs/global.o }
+      - { path: lib/libgs/gs_008.o }
+      - { path: lib/libgs/gs_009.o }
+      - { path: lib/libgs/gs_010.o }
+      - { path: lib/libgs/matrix.o }
+      - { path: lib/libgs/gs_104.o }
+      - { path: lib/libgs/gs_105.o }
+      - { path: lib/libgs/gs_106.o }
+      - { path: lib/libgs/gs_107.o }
+      - { path: lib/libgs/gs_108.o }
+      - { path: lib/libgs/gs_110.o }
+      - { path: lib/libgs/gs_111.o }
+      - { path: lib/libgs/gs_113.o }
+      - { path: lib/libgs/gs_114.o }
+      - { path: lib/libgs/gs_121.o }
+      - { path: lib/libgs/gs_123.o }
+      - { path: lib/libgs/gs_127.o }
+      - { path: lib/libgs/objt.o }
+      - { path: lib/libgs/objt3.o }
+      - { path: build/USA/src/bodyprog/libkmath/libkmath.s.o }
+      - { path: lib/libgte/msc00.o }
+      - { path: lib/libgte/msc01.o }
+      - { path: lib/libgte/msc02.o }
+      - { path: lib/libgte/msc06.o }
+      - { path: lib/libgte/msc09.o }
+      - { path: lib/libgte/mtx_000.o }
+      - { path: lib/libgte/mtx_001.o }
+      - { path: lib/libgte/mtx_003.o }
+      - { path: lib/libgte/mtx_004.o }
+      - { path: lib/libgte/mtx_005.o }
+      - { path: lib/libgte/mtx_006.o }
+      - { path: lib/libgte/mtx_007.o }
+      - { path: lib/libgte/mtx_01.o }
+      - { path: lib/libgte/mtx_02.o }
+      - { path: lib/libgte/mtx_03.o }
+      - { path: lib/libgte/mtx_04.o }
+      - { path: lib/libgte/mtx_05.o }
+      - { path: lib/libgte/mtx_06.o }
+      - { path: lib/libgte/mtx_07.o }
+      - { path: lib/libgte/mtx_08.o }
+      - { path: lib/libgte/mtx_09.o }
+      - { path: lib/libgte/mtx_10.o }
+      - { path: lib/libgte/mtx_11.o }
+      - { path: lib/libgte/mtx_12.o }
+      - { path: lib/libgte/reg08.o }
+      - { path: lib/libgte/reg09.o }
+      - { path: lib/libgte/reg10.o }
+      - { path: lib/libgte/reg11.o }
+      - { path: lib/libgte/reg12.o }
+      - { path: lib/libgte/reg13.o }
+      - { path: lib/libgte/smp.o }
+      - { path: lib/libgte/smp_00.o }
+      - { path: lib/libgte/smp_02.o }
+      - { path: lib/libgte/smp_03.o }
+      - { path: lib/libgte/smp_04.o }
+      - { path: lib/libgte/sqrtbl.o }
+      - { path: lib/libgte/cmb_00.o }
+      - { path: lib/libgte/fgo_00.o }
+      - { path: lib/libgte/g3.o }
+      - { path: lib/libgte/g4.o }
+      - { path: lib/libgte/gt3.o }
+      - { path: lib/libgte/gt4.o }
+      - { path: lib/libgte/ratan.o }
+      - { path: lib/libgte/patchgte.o }
+      - { path: lib/libpad/padentry.o }
+      - { path: lib/libpad/padmain.o }
+      - { path: lib/libpad/padcmd.o }
+      - { path: lib/libpad/padif.o }
+      - { path: lib/libpad/padportd.o }
+      - { path: lib/libpad/padseqd.o }
+      - { path: lib/libpad/waitrc2.o }
+      - { path: lib/libspu/s_crwa.o }
+      - { path: lib/libapi/a10.o }
+      - { path: lib/libspu/s_m_util.o }
+      - { path: lib/libspu/s_stm.o }
+      - { path: lib/libspu/s_sva.o }
+      - { path: lib/libspu/s_n2p.o }
+      - { path: lib/libspu/s_gva.o }
+      - { path: build/USA/src/bodyprog/libkpad/libkpad.c.o }
+      - { path: build/USA/src/bodyprog/libsd/smf_snd.c.o }
+      - { path: lib/libspu/s_q.o }
+      - { path: lib/libapi/a13.o }
+      - { path: lib/libspu/s_m_init.o }
+      - { path: lib/libspu/s_sr.o }
+      - { path: lib/libspu/s_srmp.o }
+      - { path: lib/libspu/s_sra.o }
+      - { path: lib/libspu/s_rrwa.o }
+      - { path: lib/libspu/s_srv.o }
+      - { path: lib/libspu/s_sav.o }
+      - { path: lib/libspu/s_sk.o }
+      - { path: lib/libspu/s_gks.o }
+      - { path: lib/libspu/s_skowa.o }
+      - { path: lib/libspu/s_w.o }
+      - { path: lib/libspu/s_stsa.o }
+      - { path: lib/libspu/s_itc.o }
+      - { path: lib/libspu/s_sca.o }
+      - { path: build/USA/src/bodyprog/libsd/smf_io.c.o }
+      - { path: lib/libspu/s_grv.o }
+      - { path: lib/libspu/s_gav.o }
+      - { path: lib/libspu/zerobuf.o }
+      - { path: build/USA/src/bodyprog/libsd/smf_main.c.o }
+      - { path: build/USA/src/bodyprog/libsd/smf_mid.c.o }
+  - name: bodyprog_garbage
+    section_end_align: 0x4
+    files:
+      - { path: build/USA/asm/USA/bodyprog/footer_data.bin.o }
+  
+  - name: boot_konami
+    vram_class: maps
+    section_end_align: 0x4
+    files:
+      - { kind: pad, pad_amount: 0x8, section: .rodata }
+      - { path: build/USA/src/screens/b_konami/b_konami.c.o }
+      - { kind: pad, pad_amount: 0x4, section: .rodata }
+      - { path: build/USA/src/screens/b_konami/lzss.c.o }
+      - { kind: pad, pad_amount: 0x4, section: .data }
+  - name: boot_konami_garbage
+    section_end_align: 0x4
+    files:
+      - { path: build/USA/asm/USA/screens/b_konami/footer_data.bin.o }
+  
+  - name: map0_s00
+    vram_class: maps
+    section_end_align: 0x4
+    files:
+      - { path: build/USA/asm/USA/maps/map0_s00/data/0.rodata.s.o }
+      - { path: build/USA/src/maps/map0_s00/map0_s00_anim_info.c.o }
+      - { path: build/USA/asm/USA/maps/map0_s00/data/1400C.data.s.o }
+      - { path: build/USA/src/maps/map0_s00/header.c.o }
+      - { path: build/USA/src/maps/map0_s00/map0_s00_2.c.o }
+      - { path: build/USA/src/maps/map0_s00/map_events.c.o }
+      - { path: build/USA/asm/USA/maps/map0_s00/data/1653C.data.s.o }

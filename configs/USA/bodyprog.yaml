@@ -558,7 +558,7 @@ segments:
       - [0x9C4B0, .bss, world/map]
       - [0x9CA4C,  pad] # Garbage.
       - [0x9CA50, .bss, chara/bone]
-      - [0x9CA54,  pad] # Garbage.
+      - [0x9CA55] # Garbage.
       - [0x9CA58, .bss, sound/sd_call]
       - [0x9EC80, .bss, view/vw_main]
       - [0x9ED04, pad] # Garbage.
@@ -569,7 +569,7 @@ segments:
       - [0x9EE00, .bss, items/utils]
       - [0x9EE04, pad] # Garbage.
       - [0x9EE08, .bss, items/item_screens_2]
-      - [0x9EE40, pad] # Garbage.
+      - [0x9EE44, pad] # Garbage.
       - [0x9EE48, .bss, items/item_screens_3]
       - [0x9F608, .bss, gfx/bodyprog_80055028]
       - [0x9F758, .bss, gfx/billboard]
@@ -586,7 +586,7 @@ segments:
       - [0x9F778, .bss, gfx/env_effects]
       - [0x9F8C8, .bss, gfx/bodyprog_800652F4]
       - [0x9F8E8, .bss, paper_map/paper_map]
-      - [0x9F8F4,  pad] # Garbage.
+      - [0x9F8F6]
       - [0x9F8F8, .bss, collision/collision]
       - [0x9F96C,  pad] # Garbage.
       - [0x9F970, .bss, player/player_control]

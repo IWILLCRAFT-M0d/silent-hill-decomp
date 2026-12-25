@@ -69,6 +69,8 @@ PATCHES = {
             (0xF79, b'\x1F\xCE\xF3') # b_konami (.data)
         ],
         "VIN/STREAM.BIN": [
+            (0x2, b'\x83\x8E'), # stream (.rodata)
+            (0x12ADC, b'\xA0\x05\x60\xAC'), # stream (.data)
             (0x12AE4, b'\xE4\x73\x40\xAC') # stream (.bss)
         ],
         "VIN/STF_ROLL.BIN": [

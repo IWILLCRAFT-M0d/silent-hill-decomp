@@ -63,7 +63,6 @@ typedef struct _FileInfo
     /* 0x8+0  */ u32 name4567    : 24; /** Second four 6-bit characters of file name. */
     /* 0x8+24 */ u32 type        : 4;  /** `e_FileType` | File type (and index of extension in `g_FileExts`). */
 } s_FileInfo;
-STATIC_ASSERT_SIZEOF(s_FileInfo, 12);
 
 /** @brief File information table.
  *

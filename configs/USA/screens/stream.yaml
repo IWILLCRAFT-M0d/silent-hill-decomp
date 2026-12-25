@@ -55,7 +55,7 @@ segments:
     subalign: 4
     subsegments:
       # .rodata section
-      - [0x0, rodata]
+      - [0x0, pad]
       - [0x4, o, libpress/libpress, .rdata]
 
       # .text section
@@ -69,7 +69,7 @@ segments:
       - [0x195C, o, libpress/libpress, .data]
       - [0x1AAC, o, libpress/vlc, .data]
       - [0x1ADC, o, libpress/table, .data]
-      - [0x12ADC, data] # Garbage padding data.
+      - [0x12ADC, pad] # Garbage padding data.
 
       # .bss section
       - [0x12AE0, .bss, stream]
